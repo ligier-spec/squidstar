@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top Comment 热评 · Presentation</title>
+<meta name="claude:search" content="A cinematic presentation deck for a student horror game called Top Comment (热评), about online pile-ons on the Chinese internet. Y2K editorial look in electric blue and white: huge condensed headlines with reflections, blue duotone photos, sparkles, tiny serif captions and a clue board of news screenshots. Click or use arrow keys to advance; press N for speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Caveat:wght@600;700&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+/* VOICE: a Y2K editorial zine — loud condensed headlines, tiny careful captions.
+   IDEA: the presentation behaves like a millennium-era magazine spread printed in one ink: electric blue on white.
+   PICTURE: blue duotone photos and game screenshots, huge type with chrome reflections, four-point sparkles.
+   COLOUR and TYPE: electric blue #1d3cff, white #f4f6fc, navy ink #0a1550; Anton display, Instrument Serif text, Space Mono labels, Noto Sans SC black for Chinese.
+   LAYOUT: one 1920x1080 frame scaled to the window, blue and white slides alternating like spreads. */
+:root{--blue:#1d3cff;--blue2:#4f6bff;--baby:#cfdcff;--ice:#e9eefc;--white:#f4f6fc;--ink:#0a1550;--mute:#6a76a8;
+  --disp:"Anton","Impact","Arial Narrow",sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"Space Mono",ui-monospace,monospace;
+  --cn:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;--cns:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050a2a;overflow:hidden;font-family:var(--serif)}
+img{display:block;max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.slide [data-a]{opacity:1!important}}
+#frame{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;background:var(--white)}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--white);color:var(--ink);--t0:0s}
+.slide.blue{background:var(--blue);color:#fff}.slide.blue .win{z-index:3}
+.slide.active{display:block}
+#grain{position:absolute;inset:-50%;z-index:20;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");animation:grain 1s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-6%,-2%)}100%{transform:translate(0,0)}}
+#kick,#pn{position:absolute;top:46px;z-index:15;font:15px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);transition:opacity .4s,color .4s}
+#kick{left:90px}#pn{right:90px}
+#frame.onblue #kick,#frame.onblue #pn{color:rgba(255,255,255,.75)}
+#kick b{color:var(--blue);font-weight:700}#frame.onblue #kick b{color:#fff}
+
+/* transitions */
+.slide.in-fade{animation:inF 1s cubic-bezier(.3,.6,.2,1) both}.slide.out-fade{animation:outF 1s ease both}
+@keyframes inF{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}@keyframes outF{to{opacity:0}}
+.slide.in-wipe{animation:inW 1s cubic-bezier(.77,0,.18,1) both}.slide.out-wipe{animation:outW 1s cubic-bezier(.77,0,.18,1) both}
+@keyframes inW{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}@keyframes outW{to{transform:translateX(-12%);opacity:.4}}
+
+/* entrances */
+.slide [data-a]{opacity:0}
+.slide.on [data-a]{animation-fill-mode:both;animation-delay:calc(var(--t0) + var(--d,0s))}
+.slide.on [data-a=up]{animation-name:aUp;animation-duration:.9s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.slide.on [data-a=fade]{animation-name:aFade;animation-duration:1.1s}
+.slide.on [data-a=left]{animation-name:aLeft;animation-duration:1s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.slide.on [data-a=right]{animation-name:aRight;animation-duration:1s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.slide.on [data-a=rise]{animation-name:aRise;animation-duration:1.1s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+.slide.on [data-a=wipe]{animation-name:aWipe;animation-duration:1s;animation-timing-function:cubic-bezier(.77,0,.18,1)}
+.slide.on [data-a=pop]{animation-name:aPop;animation-duration:.6s;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}
+.slide.on [data-a=twinkle]{animation:aTw 2.6s ease-in-out infinite both;animation-delay:calc(var(--t0) + var(--d,0s))}
+.slide.on [data-a=pinin]{animation-name:aPin;animation-duration:.7s;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+@keyframes aUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes aFade{to{opacity:1}}
+@keyframes aLeft{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes aRight{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes aRise{from{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(40px)}to{opacity:1;clip-path:inset(-20% 0 -60% 0);transform:none}}
+@keyframes aWipe{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes aPop{from{opacity:0;transform:scale(.6) rotate(var(--r,0deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes aTw{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes aPin{from{opacity:0;translate:0 -40px;scale:1.06}to{opacity:1;translate:0 0;scale:1}}
+
+/* shared pieces */
+.sp{position:absolute;display:block;z-index:6}.sp svg{width:100%;height:100%;fill:var(--blue)}.blue .sp svg,.sp.w svg{fill:#fff}
+.mega{position:absolute;margin:0;white-space:nowrap;font:400 200px/.86 var(--disp);text-transform:uppercase;letter-spacing:-.01em;color:var(--blue);
+  -webkit-box-reflect:below -.06em linear-gradient(transparent 52%,rgba(255,255,255,.38))}
+.blue .mega{color:#fff;-webkit-box-reflect:below -.06em linear-gradient(transparent 52%,rgba(29,60,255,.0) 52%,rgba(255,255,255,.3))}
+.chrome{background:linear-gradient(180deg,#fff 0%,#e3e9ff 44%,#8aa0ff 50%,#ffffff 58%,#c9d4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.outline{color:transparent!important;-webkit-text-stroke:3px var(--blue)}.blue .outline{-webkit-text-stroke-color:#fff}
+.lab{position:absolute;font:14px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}.blue .lab{color:rgba(255,255,255,.7)}
+.tiny{position:absolute;margin:0;font:15px/1.35 var(--serif);color:var(--mute);text-align:right}.blue .tiny{color:rgba(255,255,255,.75)}
+.h{position:absolute;margin:0;font:400 76px/1.04 var(--serif);text-wrap:balance}
+.h em,.p em{font-style:italic;color:var(--blue)}.blue .h em,.blue .p em{color:var(--baby)}
+.p{position:absolute;margin:0;font:32px/1.42 var(--serif);text-wrap:pretty}
+.dim{color:var(--mute)}.blue .dim{color:rgba(255,255,255,.72)}
+.cnb{font-family:var(--cn);font-weight:900}
+.duo{position:absolute;overflow:hidden;background:var(--blue)}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(1.08);mix-blend-mode:screen}
+.duo.soft img{filter:grayscale(1) contrast(1.05) brightness(1.15)}
+.win{position:absolute;background:#fff;border:2px solid var(--blue);box-shadow:10px 10px 0 rgba(10,21,80,.18)}
+.win .tb{height:34px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;font:13px/1 var(--mono);letter-spacing:.12em}
+.win .tb i{font-style:normal;display:flex;gap:6px}.win .tb i b{width:16px;height:16px;border:1.5px solid #fff;display:block}
+.win img{width:100%;display:block}
+.blue .win{border-color:#fff;box-shadow:10px 10px 0 rgba(0,0,0,.18)}
+.rule{position:absolute;height:2px;background:var(--blue)}.blue .rule{background:#fff}
+
+/* cover */
+.cv-photo{right:0;top:0;width:900px;height:1080px}
+.cv-photo{background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}.cv-photo img{mix-blend-mode:normal;filter:grayscale(1) contrast(1.2) brightness(1.05) sepia(1) hue-rotate(185deg) saturate(4)}
+.cv-cn{position:absolute;right:70px;top:140px;writing-mode:vertical-rl;font:900 150px/1 var(--cn);letter-spacing:.1em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85)}
+.cv-sub{position:absolute;left:96px;top:798px;width:900px;font:700 22px/1.45 var(--cn);color:#fff}
+.cv-sub span{display:block;font:italic 30px/1.2 var(--serif);font-weight:400;color:var(--baby);margin-top:4px}
+.cv-foot{position:absolute;left:96px;bottom:60px;font:14px/1.8 var(--mono);letter-spacing:.22em;color:rgba(255,255,255,.8)}
+
+/* contents */
+.ct-band{position:absolute;left:0;right:0;top:330px;height:420px;background:var(--blue);overflow:hidden}
+.ct-band .duo{inset:0}.ct-band .duo img{filter:grayscale(1) invert(1) contrast(1.3);mix-blend-mode:screen;opacity:.35}
+.ct-word{position:absolute;left:150px;top:300px;font:400 330px/1 var(--disp);color:var(--blue);-webkit-text-stroke:0;z-index:2;letter-spacing:-.01em}
+.ct-row{position:absolute;font:400 30px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.ct-row b{color:var(--blue);font-weight:400;margin-right:14px}
+.ct-row span{font:italic 22px/1 var(--serif);text-transform:none;color:var(--mute);margin-left:14px}
+
+/* hook */
+.qmark{position:absolute;right:90px;top:70px;font:400 980px/1 var(--disp);color:var(--blue);opacity:.08}
+.cmt{position:absolute;left:150px;top:470px;width:1080px}
+.cmt .body{padding:30px 36px 26px}
+.cmt .row{display:flex;gap:18px;align-items:center}
+.cmt .av{width:64px;height:64px;background:var(--baby);color:var(--blue);display:grid;place-items:center;font:900 26px var(--cn)}
+.cmt .nm{font:16px/1 var(--mono);color:var(--blue);letter-spacing:.06em}.cmt .tm{font:13px/1 var(--mono);color:var(--mute);margin-top:8px}
+.cmt .tx{font:700 44px/1.38 var(--cn);margin:24px 0 8px;color:var(--ink)}
+.cmt .tr{font:italic 28px/1.3 var(--serif);color:var(--mute)}
+.cmt .bar{display:flex;gap:50px;align-items:center;margin-top:24px;padding-top:18px;border-top:1.5px dashed var(--baby);font:18px/1 var(--mono);color:var(--mute)}
+.heart{display:flex;align-items:center;gap:12px;color:var(--blue)}
+.heart svg{width:36px;height:36px}.heart path{fill:transparent;stroke:var(--blue);stroke-width:2.2}
+.slide.on .heart path{animation:hfill .2s steps(1) both;animation-delay:calc(var(--t0) + 4.1s)}@keyframes hfill{to{fill:var(--blue)}}
+.slide.on .heart svg{animation:hpop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--t0) + 4.1s)}@keyframes hpop{40%{transform:scale(1.5)}}
+.heart .count{font:700 30px/1 var(--mono);min-width:5ch}
+.ptr{position:absolute;left:1500px;top:1000px;width:42px;height:42px;opacity:0;z-index:5}
+.slide.on .ptr{animation:ptrMove 2.1s cubic-bezier(.5,0,.2,1) both;animation-delay:calc(var(--t0) + 2s)}
+@keyframes ptrMove{0%{opacity:0}15%{opacity:1}80%{transform:translate(var(--px),var(--py))}88%{transform:translate(var(--px),var(--py)) scale(.82)}100%{opacity:1;transform:translate(var(--px),var(--py))}}
+
+/* why */
+.zy{position:absolute;left:96px;top:170px;font:900 250px/1 var(--cn);letter-spacing:.04em;color:#fff;-webkit-box-reflect:below -.04em linear-gradient(transparent 55%,rgba(255,255,255,.28))}
+.zy .x{color:transparent;-webkit-text-stroke:3px #fff}
+.judge{position:absolute;right:110px;top:640px;width:560px;background:#fff;color:var(--ink);padding:30px 34px}
+.judge .stamp{display:inline-block;border:4px solid var(--blue);color:var(--blue);font:900 44px/1 var(--cn);padding:10px 16px;transform:rotate(-6deg);letter-spacing:.1em}
+.judge p{font:28px/1.35 var(--serif);margin:22px 0 0}.judge p.cn{font:22px/1.6 var(--cn);color:var(--mute);margin-top:10px}
+.judge .x2{position:relative}.judge .x2::after{content:"";position:absolute;left:-2%;top:55%;width:104%;height:4px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
+.slide.on .judge .x2::after{animation:strike .5s cubic-bezier(.7,0,.2,1) both;animation-delay:calc(var(--t0) + 2.6s)}@keyframes strike{to{transform:scaleX(1)}}
+
+/* board (blue-white) */
+.board .wall{position:absolute;inset:0;background-color:var(--ice);background-image:linear-gradient(rgba(29,60,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(29,60,255,.09) 1px,transparent 1px);background-size:48px 48px}
+.pin{position:absolute;padding:8px;background:#fff;box-shadow:8px 8px 0 rgba(10,21,80,.14);transform-origin:50% 0;z-index:2;border:1px solid #d5ddf6}
+.pin img{display:block;object-fit:cover}
+.pin.pol{padding:10px 10px 46px}
+.pin .pc{position:absolute;left:0;right:0;bottom:10px;text-align:center;white-space:nowrap;font:700 28px/1 "Caveat",cursive;color:var(--blue)}
+.tack{position:absolute;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fb2ff,var(--blue) 55%,#0a1a8a);z-index:3}
+.note{position:absolute;z-index:4;padding:16px 18px 18px;font:600 27px/1.12 "Caveat",cursive;color:var(--ink);background:var(--baby);box-shadow:8px 8px 0 rgba(10,21,80,.14)}
+.note b{display:block;font:700 13px/1 var(--mono);letter-spacing:.14em;color:var(--blue);margin-bottom:8px}
+.note.pk{background:#fff;border:2px solid var(--blue)}.note span{display:block;margin-top:6px;color:var(--mute)}
+.strings{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.strings line{stroke:var(--blue);stroke-width:2.6;stroke-dasharray:1400;stroke-dashoffset:1400}
+.slide.on .strings line{animation:draw 1.6s cubic-bezier(.5,0,.3,1) both;animation-delay:calc(var(--t0) + 2.6s)}@keyframes draw{to{stroke-dashoffset:0}}
+.core{position:absolute;left:800px;top:430px;width:300px;height:170px;z-index:5;background:var(--blue);display:grid;place-content:center;justify-items:center;gap:8px;box-shadow:10px 10px 0 rgba(10,21,80,.2)}
+.core .cnb{font-size:76px;line-height:1;color:#fff}.core span{font:15px/1 var(--mono);letter-spacing:.5em;padding-left:.5em;color:var(--baby)}
+.board .lamp{display:none}
+
+/* idea */
+.verbs4{position:absolute;left:96px;top:170px}
+.verbs4 div{font:400 178px/.9 var(--disp);color:var(--blue);text-transform:uppercase;display:flex;align-items:baseline;gap:26px}
+.verbs4 div small{font:700 30px/1 var(--cn);color:var(--ink);letter-spacing:.1em}
+.verbs4 div.o{color:transparent;-webkit-text-stroke:3px var(--blue)}
+.verbs4 div.last{-webkit-box-reflect:below -.08em linear-gradient(transparent 50%,rgba(255,255,255,.4))}
+
+/* class */
+.c3{position:absolute;top:400px;width:500px}
+.c3 .k{font:14px/1 var(--mono);letter-spacing:.26em;color:rgba(255,255,255,.7);margin-bottom:18px}
+.c3 .v{font:400 104px/.95 var(--disp);text-transform:uppercase}
+.c3 p{font:28px/1.4 var(--serif);margin:16px 0 0;color:rgba(255,255,255,.9)}
+.quote{position:absolute;left:96px;right:96px;bottom:110px;border-top:2px solid rgba(255,255,255,.5);padding-top:26px}
+.quote q{font:italic 44px/1.25 var(--serif);quotes:"\201C" "\201D"}
+.quote div{font:13px/1 var(--mono);letter-spacing:.22em;color:rgba(255,255,255,.7);margin-top:14px}
+
+/* human flesh search */
+.hfs{position:absolute;left:96px;top:180px;font:900 290px/1 var(--cn);color:var(--blue);letter-spacing:.02em;-webkit-box-reflect:below -.04em linear-gradient(transparent 55%,rgba(255,255,255,.45))}
+
+/* photo */
+.cropbox{position:absolute;border:3px dashed #fff;opacity:0;z-index:2}
+.slide.on .cropbox{animation:cropIn 1.6s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--t0) + 1.4s)}
+@keyframes cropIn{0%{opacity:0;inset:0}30%{opacity:1;inset:0}100%{opacity:1;inset:var(--ci)}}
+.capt{position:absolute;font:13px/1.4 var(--mono);letter-spacing:.14em;color:var(--mute)}
+
+/* art */
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:60px 60px}
+.win.shot img{height:calc(100% - 34px);object-fit:cover;object-position:top left}
+
+/* process */
+.flow{position:absolute}
+.fl{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0 16px 24px;border-left:2px solid var(--baby);position:relative}
+.fl::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:var(--baby);transform:rotate(45deg)}
+.fl.hot::before{background:var(--blue)}
+.fl b{font:700 15px/1.6 var(--mono);letter-spacing:.12em;color:var(--mute)}.fl.hot b{color:var(--blue)}
+.fl p{margin:0;font:27px/1.36 var(--serif)}.fl p span{color:var(--mute)}
+.honest{position:absolute;left:1040px;right:96px;top:380px;background:var(--blue);color:#fff;padding:32px 36px}
+.honest .k{font:14px/1 var(--mono);letter-spacing:.26em;color:rgba(255,255,255,.7);margin-bottom:14px}
+.honest p{margin:0 0 12px;font:29px/1.35 var(--serif)}.honest p span{color:rgba(255,255,255,.75)}
+.honest p.big{font:400 64px/1.05 var(--disp);text-transform:uppercase}.honest p.big b{font:900 60px/1 var(--cn)}
+.honest p.small{font:italic 22px/1.3 var(--serif);color:rgba(255,255,255,.75);margin:0}
+.v1{position:absolute;left:96px;right:96px;bottom:60px;display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center;border-top:2px solid var(--blue);padding-top:20px}
+.v1 b{font:400 58px/1 var(--disp);color:var(--blue)}.v1 span{font:italic 28px/1.4 var(--serif)}
+
+/* hard + learned */
+.half{position:absolute;top:0;bottom:0;padding:150px 80px 0 96px}.half .stk{position:absolute}
+.half.l{left:0;width:960px;background:var(--white);color:var(--ink)}
+.half.r{left:960px;right:0;padding-left:80px;padding-right:96px}
+.half h3{margin:0 0 30px;font:400 92px/.9 var(--disp);text-transform:uppercase}
+.half.l h3{color:var(--blue)}
+.ch{border-top:2px solid currentColor;padding:16px 0 22px}
+.half.l .ch{border-color:var(--blue)}.half.r .ch{border-color:rgba(255,255,255,.6)}
+.ch b{display:block;font:700 14px/1 var(--mono);letter-spacing:.2em;margin-bottom:10px}
+.half.l .ch b{color:var(--blue)}
+.ch p{margin:0;font:27px/1.38 var(--serif)}.half.l .ch p span{color:var(--mute)}.half.r .ch p span{color:rgba(255,255,255,.75)}
+.ch.key{background:#fff;color:var(--ink);padding:18px 22px 22px;border:0;margin-top:6px}
+.ch.key b{color:var(--blue)}.ch.key p{font-size:31px}.ch.key em{color:var(--blue)}.ch.key p span{color:var(--mute)!important}
+
+/* progress */
+.prog{position:absolute;left:96px;right:96px;top:460px;display:grid;grid-template-columns:1fr 1fr;gap:90px}
+.prog h3{margin:0 0 18px;font:14px/1 var(--mono);letter-spacing:.26em;color:var(--mute);font-weight:400}
+.it{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:baseline;padding:13px 0;border-bottom:1.5px solid var(--baby)}
+.it .ck{font:20px/1 var(--mono);color:var(--blue)}.it p{margin:0;font:29px/1.3 var(--serif)}.it p span{color:var(--mute);font-size:22px}
+
+/* close */
+.cl-big{position:absolute;left:0;right:0;top:330px;text-align:center;font:400 250px/.86 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
+
+.stk{position:absolute;height:auto;filter:drop-shadow(6px 8px 0 rgba(10,21,80,.12))}
+.stk.bob{animation-name:aPop,bob!important;animation-duration:.6s,5s!important;animation-iteration-count:1,infinite!important;animation-direction:normal,alternate!important;animation-delay:calc(var(--t0) + var(--d)),calc(var(--t0) + var(--d) + .6s)!important}
+@keyframes bob{from{translate:0 0}to{translate:0 -14px}}
+.stk.tile{border:6px solid #fff;box-shadow:8px 8px 0 rgba(10,21,80,.16);filter:none}
+.bgfull{position:absolute;inset:0;overflow:hidden}.bgfull img{width:100%;height:100%;object-fit:cover}
+.bgfull.tint::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,60,255,.92) 0%,rgba(29,60,255,.7) 45%,rgba(29,60,255,.05) 80%)}
+
+.bgfull.tint2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,60,255,.4) 0%,rgba(29,60,255,.55) 50%,rgba(29,60,255,.88) 70%)}
+.bgfull.wash::after{content:"";position:absolute;inset:0;background:rgba(29,60,255,.35);mix-blend-mode:multiply}
+.glass{position:absolute;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(214,226,255,.9) 48%,rgba(170,192,255,.9) 52%,rgba(236,242,255,.95));border:2px solid #fff;box-shadow:0 0 0 2px var(--baby),8px 10px 0 rgba(10,21,80,.14)}
+/* outside frame */
+#gate{position:fixed;inset:0;z-index:50;background:var(--blue);display:grid;place-items:center;cursor:pointer;color:#fff;text-align:center}
+#gate[hidden]{display:none}
+#gate b{display:block;font:400 120px/1 var(--disp);letter-spacing:.01em}
+#gate span{display:block;font:14px/1 var(--mono);letter-spacing:.3em;margin-top:26px;color:rgba(255,255,255,.8)}
+#gate small{display:block;margin-top:40px;font:12px/1 var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.55)}
+#ui{position:fixed;right:14px;bottom:12px;z-index:40;display:flex;gap:6px;opacity:.25;transition:opacity .3s}#ui:hover{opacity:1}
+#ui button{font:12px var(--mono);letter-spacing:.12em;color:#fff;background:var(--blue);border:1px solid #fff;padding:8px 11px;cursor:pointer}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:45;max-height:34vh;overflow:auto;background:rgba(6,12,50,.96);border-top:2px solid var(--blue2);padding:16px 22px 20px;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e6eaff}
+#notes b{color:#fff}#notes>b:first-child{display:block;font:12px var(--mono);letter-spacing:.24em;color:#9fb2ff;margin-bottom:8px}#notes p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div id="gate" role="button" tabindex="0" aria-label="Start presentation"><div><b>TOP COMMENT 热评</b><span>CLICK TO START</span><small>→ / SPACE NEXT · ← BACK · N NOTES · F FULLSCREEN</small></div></div>
+
+<div id="frame">
+<div id="kick"></div><div id="pn"></div>
+
+<!-- 00 COVER -->
+<section class="slide blue" data-tone="blue" data-tr="fade" data-kick="" data-notes="<p>Hi everyone, I'm Ziyan. My final project is a game called <b>Top Comment</b> — in Chinese it is <b>热评</b>, the hottest comment under a post, the one everybody sees first.</p><p>It's about how a normal girl becomes a “monster” on the internet — one click at a time.</p>">
+  <div class="bgfull wash"><img src="st/bg_halfcloud.jpg" alt=""></div>
+  <div class="duo cv-photo" style="--d:.1s" data-a="fade"><img src="st/g_netcafe.jpg" alt=""></div>
+  <div class="cv-cn" style="--d:1.4s" data-a="fade">热评</div>
+  <p class="tiny" style="left:96px;top:70px;width:420px;text-align:left;--d:1s" data-a="fade">One post, half a chat, a cropped photo. In a few hours, everyone already decided who is the monster. This game is about the clicks in between.</p>
+  <div class="mega chrome" style="left:90px;top:150px;font-size:300px;--d:.3s" data-a="rise">Top</div>
+  <div class="mega chrome" style="left:90px;top:420px;font-size:300px;--d:.55s" data-a="rise">Comment</div>
+  <div class="cv-sub" style="--d:1.2s" data-a="up">一个关于只言片语、点赞和"怪物"的游戏<span>How a girl becomes a monster — one click at a time.</span></div>
+  <div class="cv-foot" style="--d:1.6s" data-a="fade">ZIYAN WU · MAKING MONSTERS IN 146 · PROF. CYNTHIA MILLER · FINAL PROJECT</div>
+  <i class="sp w" style="left:980px;top:120px;width:70px;height:70px;--d:0.8s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp w" style="left:1040px;top:210px;width:30px;height:30px;--d:1.1s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp w" style="left:160px;top:760px;width:40px;height:40px;--d:1.3s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+  <img class="stk bob " src="st/cdgirl.png" alt="" style="left:1560px;top:640px;width:300px;--r:8deg;transform:rotate(8deg);z-index:7;--d:1.6s;--bd:1s" data-a="pop"><img class="stk bob " src="st/bubbles2.png" alt="" style="left:900px;top:40px;width:170px;--r:0deg;transform:rotate(0deg);z-index:7;--d:1.9s;--bd:1.2s" data-a="pop"><img class="stk bob " src="st/heart.png" alt="" style="left:820px;top:820px;width:150px;--r:-12deg;transform:rotate(-12deg);z-index:7;--d:2.1s;--bd:0.6s" data-a="pop"><img class="stk " src="st/startbtn.png" alt="" style="left:1180px;top:950px;width:240px;--r:0deg;transform:rotate(0deg);z-index:7;--d:2.3s;--bd:0s" data-a="pop"><img class="stk bob " src="st/qingchun.png" alt="" style="left:1010px;top:700px;width:120px;--r:6deg;transform:rotate(6deg);z-index:7;--d:2.0s;--bd:1.5s" data-a="pop">
+</section>
+
+<!-- CONTENTS -->
+<section class="slide" data-tr="wipe" data-kick="" data-notes="<p>I will talk in four parts: why I made this game, the game itself, how I made it, and what's next.</p>">
+  <div class="ct-row" style="left:150px;top:180px;--d:.2s" data-a="left"><b>Part 01</b>Why I made this <span>· 只言片语 · real cases</span></div>
+  <div class="ct-row" style="left:880px;top:250px;--d:.35s" data-a="right"><b>Part 02</b>The game <span>· an old computer, five nights</span></div>
+  <div class="ct-band" style="--d:.1s" data-a="wipe"><div class="bgfull"><img src="st/bg_halfstar.jpg" alt=""></div></div>
+  <div class="ct-word" style="--d:.6s" data-a="rise">Content.</div>
+  <div class="ct-row" style="left:150px;top:810px;--d:.8s" data-a="left"><b>Part 03</b>How I made it <span>· hard parts, what I learned</span></div>
+  <div class="ct-row" style="left:880px;top:880px;--d:.95s" data-a="right"><b>Part 04</b>What's next <span>· version 1 → final</span></div>
+  <i class="sp " style="left:1700px;top:180px;width:56px;height:56px;--d:1.2s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp " style="left:1770px;top:260px;width:24px;height:24px;--d:1.5s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+  <img class="stk tile" src="st/twins.jpg" alt="" style="left:1520px;top:760px;width:230px;--r:5deg;transform:rotate(5deg);z-index:7;--d:1.3s;--bd:0s" data-a="pop"><img class="stk bob " src="st/cdnotes.png" alt="" style="left:1600px;top:40px;width:210px;--r:-8deg;transform:rotate(-8deg);z-index:7;--d:1.5s;--bd:1s" data-a="pop"><img class="stk bob " src="st/clover.png" alt="" style="left:60px;top:880px;width:140px;--r:-10deg;transform:rotate(-10deg);z-index:7;--d:1.7s;--bd:1.4s" data-a="pop"><img class="stk bob " src="st/marble.png" alt="" style="left:1330px;top:380px;width:150px;--r:0deg;transform:rotate(0deg);z-index:7;--d:1.8s;--bd:0.8s" data-a="pop">
+</section>
+
+<!-- 01 HOOK -->
+<section class="slide" data-tr="fade" data-kick="<b>Part 01</b> · First, a question" data-notes="<p>Before I start, I want to ask everyone one question. <b>Be honest — did you ever like a comment like this, without really thinking?</b></p><p>(Pause. Let people laugh or raise hand.)</p><p>Me too. I did it a lot. It's just one click, it feels like nothing. But my game is about what all these little clicks add up to.</p>">
+  <div class="qmark" style="--d:.1s" data-a="fade">?</div>
+  <img class="stk bob " src="st/qmarks.png" alt="" style="left:1300px;top:500px;width:430px;--r:0deg;transform:rotate(0deg);z-index:6;--d:1.2s;--bd:1s" data-a="pop"><img class="stk tile" src="st/teeth.jpg" alt="" style="left:1330px;top:160px;width:340px;--r:4deg;transform:rotate(4deg);z-index:6;--d:1.6s;--bd:0s" data-a="pop"><img class="stk bob " src="st/speech2.png" alt="" style="left:1240px;top:830px;width:150px;--r:-8deg;transform:rotate(-8deg);z-index:6;--d:2s;--bd:0.7s" data-a="pop">
+  <h1 class="h" style="left:150px;top:170px;width:1060px;font-size:84px;--d:.2s" data-a="up">Be honest — did you ever like a comment like this, <em>without thinking?</em></h1>
+  <div class="win cmt" style="--d:.8s" data-a="up">
+    <div class="tb"><span>回声吧 · 校园墙 · 38楼</span><i><b></b><b></b></i></div>
+    <div class="body">
+      <div class="row"><div class="av">理</div><div><div class="nm">理中客 · lizhongke</div><div class="tm">12月1日 23:38 · 回复 214</div></div></div>
+      <div class="tx">不站队，但是……一个女生收了三个月礼物，最后说"只是朋友"，这不叫吊着叫什么？</div>
+      <div class="tr">"I'm not taking side, but… she took gifts for three months and then say 'just friends' — what else you call that?"</div>
+      <div class="bar"><div class="heart"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.4-9.2C1.2 8.3 3.4 4.5 7.1 4.5c2.1 0 3.6 1.2 4.9 2.9 1.3-1.7 2.8-2.9 4.9-2.9 3.7 0 5.9 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg><span class="count" data-to="2316" data-at="900" data-plus="3300">0</span></div><span>↻ 转发</span><span>✂ 截图</span><span>⚑ 举报</span></div>
+    </div>
+  </div>
+  <svg class="ptr" style="--px:-1290px;--py:-102px" viewBox="0 0 24 24"><path d="M5 2l14 10.5-6.2 1.2 3.8 7.3-2.7 1.4-3.8-7.3L5 19.6z" fill="#fff" stroke="#0a1550" stroke-width="1.3"/></svg>
+</section>
+
+<!-- 02 WHY -->
+<section class="slide blue" data-tone="blue" data-tr="wipe" data-kick="<b>Part 01</b> · Why I made this" data-notes="<p>Why I made this game? Honestly it starts from my feeling when I scroll Chinese internet. People are so easy to be taken away by <b>只言片语</b> — a few words, a screenshot, half of a chat. One post comes out, and in a few hours everybody already decide who is the bad person.</p><p>And I'm not better than anyone. I also got carried away before.</p><p>So what I want to say with this game is: <b>we don't need to be the internet's moral judge.</b> It's more important to wait a little, and have your own thinking.</p>">
+  <div class="zy" style="--d:.2s" data-a="rise">只言<span class="x">片语</span></div>
+  <p class="p" style="left:100px;top:470px;font-style:italic;font-size:40px;--d:.9s" data-a="up">"a few words, cut out from the whole story"</p>
+  <p class="p" style="left:100px;top:620px;width:860px;--d:1.3s" data-a="up">On Chinese internet, people get carried away by <em>a few words</em> so easily — a screenshot, half a chat, one hot comment. In a few hours, everyone already decide who is the monster. <span class="dim">Honestly — me too, sometimes.</span></p>
+  <div class="judge" style="--d:1.8s" data-a="right">
+    <div class="stamp">网络判官</div>
+    <p><span class="x2">Be the internet's moral judge.</span></p>
+    <p><em style="color:var(--blue);font-style:italic">Wait. Think by yourself.</em></p>
+    <p class="cn">不做网络上的道德判官，形成自己的思想。</p>
+  </div>
+  <i class="sp w" style="left:1700px;top:150px;width:80px;height:80px;--d:0.6s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp w" style="left:1640px;top:260px;width:30px;height:30px;--d:0.9s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+  <img class="stk tile" src="st/flip.jpg" alt="" style="left:1380px;top:90px;width:250px;--r:6deg;transform:rotate(6deg);z-index:4;--d:1.2s;--bd:0s" data-a="pop"><img class="stk bob " src="st/piao.png" alt="" style="left:1060px;top:470px;width:220px;--r:-6deg;transform:rotate(-6deg);z-index:6;--d:1.5s;--bd:1.3s" data-a="pop"><img class="stk bob " src="st/drop.png" alt="" style="left:1700px;top:400px;width:110px;--r:0deg;transform:rotate(0deg);z-index:6;--d:1.8s;--bd:0.9s" data-a="pop">
+</section>
+
+<!-- 03 BOARD -->
+<section class="slide board" data-tr="fade" data-kick="<b>Part 01</b> · Where it comes from" data-notes="<p>(Point at each part of the board while you talk.)</p><p>Where the idea comes from: real events on Chinese internet. There are too many, I really can't list all, so I just pick few.</p><p>The biggest one for me is <b>胖猫 — “Fat Cat” — in 2024</b>. A 21-year-old gamer in Chongqing died in April. After that his sister posted his chat records and transfer screenshots online, and said his girlfriend cheated his money. The whole internet called her a “gold-digger,” people human-flesh searched her and attacked her.</p><p>And at the same time, thousands of strangers ordered food delivery to the bridge, as a kind of “tribute” to him. Milk tea, burgers, even one person ordered 8,000 yuan. In the end, about 94.6 tons of food was wasted. The love was as loud and as careless as the hate.</p><p>Then in May, the police published the investigation: they were a real couple for more than two years, they meet each other's family, and money went both ways — he sent her about 799,000 yuan, she sent him back about 463,000. It was not fraud. And the sister had paid to push the posts and make it more viral.</p><p>Also, almost every year there is a male celebrity scandal — like 李易峰 in 2022, police confirmed he solicited prostitution, or 罗志祥 in 2020, his ex-girlfriend exposed he cheated on her. Some of these stories turn out true, some turn out twisted. But the internet always judge in the same speed — before anyone knows the full story. And then next hot search comes, and everyone just leave.</p>">
+  <div class="wall"></div>
+    <div class="pin" style="left:70px;top:150px;width:616px;transform:rotate(-1.5deg);--d:0.30s" data-a="pinin"><i class="tack"></i><img src="img/c_xinhua.jpg" alt="" style="width:600px;height:99px"></div><div class="pin" style="left:80px;top:300px;width:356px;transform:rotate(2deg);--d:0.52s" data-a="pinin"><i class="tack"></i><img src="img/c_baidu.jpg" alt="" style="width:340px;height:331px"></div><div class="pin pol" style="left:460px;top:330px;width:296px;transform:rotate(-3deg);--d:.75s" data-a="pinin"><i class="tack"></i><img src="img/c_bridge.jpg" alt="Food and drinks left as tribute on the bridge" style="width:280px;height:298px"><div class="pc">94.6 tons of food, wasted.</div></div><div class="pin" style="left:110px;top:690px;width:346px;transform:rotate(-2deg);--d:0.74s" data-a="pinin"><i class="tack"></i><img src="img/c_tealist.jpg" alt="" style="width:330px;height:237px"></div><div class="pin" style="left:1170px;top:130px;width:246px;transform:rotate(2.5deg);--d:0.96s" data-a="pinin"><i class="tack"></i><img src="img/c_lyf_studio.jpg" alt="" style="width:230px;height:354px"></div><div class="pin" style="left:1450px;top:160px;width:396px;transform:rotate(-2deg);--d:1.18s" data-a="pinin"><i class="tack"></i><img src="img/c_lyf_police.jpg" alt="" style="width:380px;height:243px"></div><div class="pin" style="left:1180px;top:560px;width:236px;transform:rotate(-2deg);--d:1.40s" data-a="pinin"><i class="tack"></i><img src="img/c_zyq.jpg" alt="" style="width:220px;height:386px"></div><div class="pin" style="left:1460px;top:625px;width:326px;transform:rotate(2deg);--d:1.62s" data-a="pinin"><i class="tack"></i><img src="img/c_lzx.jpg" alt="" style="width:310px;height:353px"></div><div class="note sy" style="left:700px;top:140px;width:230px;transform:rotate(3deg);--d:1.84s" data-a="pinin"><b>APR 11</b> He died. His sister posts only half the chats.</div><div class="note sy" style="left:500px;top:735px;width:250px;transform:rotate(-2deg);--d:2.04s" data-a="pinin"><b>MAY 19</b> Police: a real couple. Money went both ways. Not fraud.</div><div class="note sy" style="left:1440px;top:425px;width:240px;transform:rotate(-3deg);--d:2.24s" data-a="pinin"><b>SEP 10 → SEP 11</b> “All rumors!” → detained. 24 hours.</div><div class="note sy" style="left:960px;top:880px;width:250px;transform:rotate(2deg);--d:2.44s" data-a="pinin"><b>APR 23 → MAY 20</b> Exposed → a 7,000-word apology.</div><div class="note pk" style="left:820px;top:640px;width:250px;transform:rotate(-1.5deg);--d:2.64s" data-a="pinin">Too many examples. I only pick a few. <span>And next week, a new one.</span></div>
+    <svg class="strings" viewBox="0 0 1920 1080"><line x1="378" y1="156" x2="950" y2="440"/><line x1="258" y1="306" x2="950" y2="440"/><line x1="283" y1="696" x2="950" y2="440"/><line x1="1293" y1="136" x2="950" y2="440"/><line x1="1648" y1="166" x2="950" y2="440"/><line x1="1298" y1="566" x2="950" y2="440"/><line x1="1623" y1="631" x2="950" y2="440"/><line x1="608" y1="336" x2="950" y2="440"/><line x1="1293" y1="136" x2="1648" y2="166"/><line x1="1298" y1="566" x2="1623" y2="631"/></svg>
+    <div class="core" style="--d:2.4s" data-a="slam"><i class="tack"></i><div class="cnb">热评</div><span>TOP COMMENT</span></div>
+    <div class="lamp"></div>
+  
+  <img class="stk " src="st/eyeleaf.png" alt="" style="left:1680px;top:880px;width:230px;--r:-8deg;transform:rotate(-8deg);z-index:8;--d:3.4s;--bd:0s" data-a="pop"><img class="stk " src="st/clip.png" alt="" style="left:640px;top:130px;width:60px;--r:20deg;transform:rotate(20deg);z-index:8;--d:3.2s;--bd:0s" data-a="pop"><img class="stk bob " src="st/starfaces.png" alt="" style="left:40px;top:940px;width:120px;--r:0deg;transform:rotate(0deg);z-index:8;--d:3.6s;--bd:1s" data-a="pop">
+</section>
+
+<!-- 04 IDEA -->
+<section class="slide" data-tr="wipe" data-kick="<b>Part 01</b> · The idea" data-notes="<p>So my idea is simple. In my game, you can't fight anyone. You can't fix the story. You can only do four things: <b>like, repost, screenshot, report.</b> The same four buttons we use every day.</p><p>But when thousands of people do these small things together, one normal girl become a monster.</p>">
+  <div class="verbs4">
+    <div style="--d:.2s" data-a="rise">Like<small>点赞</small></div>
+    <div class="o" style="--d:.4s" data-a="rise">Repost<small style="-webkit-text-stroke:0">转发</small></div>
+    <div style="--d:.6s" data-a="rise">Screenshot<small>截图</small></div>
+    <div class="o last" style="--d:.8s" data-a="rise">Report<small style="-webkit-text-stroke:0">举报</small></div>
+  </div>
+  <div class="rule" style="left:1330px;width:494px;top:300px;--d:1s" data-a="wipe"></div>
+  <h1 class="h" style="left:1330px;top:330px;width:494px;font-size:64px;--d:1.1s" data-a="up">In my game, you can only do <em>four things.</em></h1>
+  <p class="p dim" style="left:1330px;top:640px;width:494px;font-size:28px;--d:1.5s" data-a="up">This is everything the player can do. And honestly, it's everything we do too.</p>
+  <img class="stk bob " src="st/heart.png" alt="" style="left:560px;top:150px;width:150px;--r:10deg;transform:rotate(10deg);z-index:7;--d:1.2s;--bd:1s" data-a="pop"><img class="stk bob " src="st/arrows.png" alt="" style="left:1060px;top:330px;width:170px;--r:0deg;transform:rotate(0deg);z-index:7;--d:1.4s;--bd:1.2s" data-a="pop"><img class="stk " src="st/viewer.png" alt="" style="left:1160px;top:470px;width:150px;--r:-6deg;transform:rotate(-6deg);z-index:5;--d:1.6s;--bd:0s" data-a="pop"><img class="stk tile" src="st/bg_stop.jpg" alt="" style="left:1330px;top:800px;width:330px;--r:3deg;transform:rotate(3deg);z-index:7;--d:1.8s;--bd:0s" data-a="pop">
+  <i class="sp " style="left:1760px;top:140px;width:60px;height:60px;--d:1s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+</section>
+
+<!-- 05 CLASS -->
+<section class="slide blue" data-tone="blue" data-tr="wipe" data-kick="<b>Part 01</b> · Connection to class" data-notes="<p>This connect to our class directly. This whole semester we learned <b>monsters are socially constructed</b> — the society decide who is the monster.</p><p>When we watch horror films, we just <b>watch</b> the monster being made. In my game, the player <b>takes part</b>. And at the end, they realize they are <b>part of it</b>.</p><p>In our monstrification discussion I asked: should we condemn the evil person, or condemn evil itself? This game is kind of my answer. Here the harm don't come from one big villain. It comes from normal people who stop thinking — close to what Hannah Arendt called the banality of evil.</p>">
+  <div class="lab" style="left:96px;top:150px" data-a="fade">MAKING MONSTERS → TOP COMMENT</div>
+  <h1 class="h" style="left:96px;top:190px;font-size:72px;--d:.2s" data-a="up">What we learned in class, <em>but you play it.</em></h1>
+  <img class="stk tile" src="st/eyeface.jpg" alt="" style="left:1440px;top:110px;width:380px;--r:4deg;transform:rotate(4deg);z-index:6;--d:1.8s;--bd:0s" data-a="pop"><img class="stk bob " src="st/goldfish3.png" alt="" style="left:1500px;top:640px;width:260px;--r:0deg;transform:rotate(0deg);z-index:6;--d:2.2s;--bd:1s" data-a="pop">
+  <div class="c3" style="left:96px;--d:.8s" data-a="up"><div class="k">IN HORROR FILM</div><div class="v">We watch</div><p>the society decide who is the monster.</p></div>
+  <div class="c3" style="left:686px;--d:1.2s" data-a="up"><div class="k">IN MY GAME</div><div class="v">We take part</div><p>every like and repost is one more vote.</p></div>
+  <div class="c3" style="left:1276px;--d:1.6s" data-a="up"><div class="k">AT THE END</div><div class="v chrome">Part of it</div><p>no big villain — just normal people who stop thinking.</p></div>
+  <div class="quote" style="--d:2.4s" data-a="up"><q>Should we condemn the evil person — or condemn evil itself?</q><div>MY QUESTION FROM OUR MONSTRIFICATION DISCUSSION · AFTER ARENDT'S "BANALITY OF EVIL"</div></div>
+</section>
+
+<!-- 06 HUMAN FLESH SEARCH -->
+<section class="slide" data-tr="wipe" data-kick="<b>Part 01</b> · A word you need to know" data-notes="<p>There are two Chinese words you need to know for my game. The first one is <b>人肉搜索, “human-flesh search.”</b> It means a group of strangers online work together to find one real person — her name, her school, her photos, even her phone number and where she lives — and then punish her. Like what happened to the girlfriend in the Fat Cat case.</p><p>And today there is a newer word: <b>开盒, “opening the box.”</b> It means someone digs out all your private information and posts it online, like opening a box and pouring everything out. In English we call it doxxing.</p><p>The word changed — from forums around 2008 to 开盒 now — but it's the same thing, and now it happens on every platform, in every country.</p><p>And just to be clear: everything in my game is fictional — all the people and all the platforms.</p>">
+  <div class="hfs" style="font-size:220px;top:200px;--d:.2s" data-a="rise">人肉搜索</div>
+  <div class="hfs" style="left:1040px;top:200px;font-size:220px;color:transparent;-webkit-text-stroke:4px var(--blue);--d:.6s" data-a="rise">开盒</div>
+  <div class="lab" style="left:1040px;top:150px;--d:.7s" data-a="fade">TODAY IT'S CALLED</div>
+  <p class="p" style="left:110px;top:540px;font-style:italic;font-size:46px;width:1200px;--d:.8s" data-a="up">"Human-flesh search" <span class="dim">→ now</span> "opening the box"</p>
+  <div class="rule" style="left:110px;width:900px;top:670px;--d:1s" data-a="wipe"></div>
+  <p class="p" style="left:110px;top:700px;width:1000px;font-size:36px;--d:1.1s" data-a="up">When a crowd of strangers online put clues together to <em>find, expose and punish</em> one real person — and post her whole life, like opening a box.</p>
+  <p class="p dim" style="left:110px;top:905px;width:1000px;font-size:28px;--d:1.4s" data-a="up">The word changed from forums to 开盒, but it's the same thing — and now it happens everywhere. In English we call it doxxing.</p>
+  <p class="tiny" style="right:96px;top:980px;width:620px;font-size:16px;--d:1.6s" data-a="fade">Name, school, photos, phone number, dorm — one post at a time. Everything in my game is fictional: the people and the platforms.</p>
+  <i class="sp " style="left:1580px;top:90px;width:70px;height:70px;--d:0.6s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp " style="left:1530px;top:190px;width:28px;height:28px;--d:0.9s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+  <img class="stk tile" src="st/censored.jpg" alt="" style="left:1330px;top:620px;width:330px;--r:5deg;transform:rotate(5deg);z-index:6;--d:1.4s;--bd:0s" data-a="pop"><img class="stk bob " src="st/login.png" alt="" style="left:1560px;top:250px;width:300px;--r:-4deg;transform:rotate(-4deg);z-index:6;--d:1.8s;--bd:1s" data-a="pop"><img class="stk " src="st/clip.png" alt="" style="left:1600px;top:600px;width:60px;--r:15deg;transform:rotate(15deg);z-index:8;--d:2.1s;--bd:0s" data-a="pop">
+</section>
+
+<!-- 07 GAME -->
+<section class="slide blue" data-tone="blue" data-tr="wipe" data-kick="<b>Part 02</b> · The game" data-notes="<p>So, the game. You sit in front of an old computer in your dorm, it looks like Windows XP, for five nights.</p><p>Something happened at school, and everyone online is talking about it. You just scroll, read, collect clues, and decide what to believe — and what to click.</p><p>And sometimes, the computer does things by itself. I won't tell you more — you can play it.</p>">
+  <div class="bgfull tint2"><img src="st/bg_tree.jpg" alt=""></div>
+  <div class="win" style="left:96px;top:190px;width:1040px;--d:.2s" data-a="up"><div class="tb"><span>热评.exe — Nebula XP</span><i><b></b><b></b></i></div><img src="img/d1.jpg" alt="The game's desktop: an old Windows XP style computer with a forum and a chat app open" style="height:585px;object-fit:cover"></div>
+  <div class="mega chrome" style="left:1220px;top:190px;font-size:150px;--d:.6s" data-a="rise">Five<br>nights.</div>
+  <p class="p" style="left:1225px;top:560px;width:600px;--d:1s" data-a="up">An old computer in your dorm. Something happened at school, and everyone online is talking about it.</p>
+  <p class="p" style="left:1225px;top:770px;width:600px;font-size:38px;--d:1.4s" data-a="up"><em>You decide what to believe — and what to click.</em></p>
+  <i class="sp w" style="left:1800px;top:120px;width:50px;height:50px;--d:1s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+  <img class="stk bob " src="st/fishbubble.png" alt="" style="left:990px;top:760px;width:180px;--r:0deg;transform:rotate(0deg);z-index:7;--d:1.6s;--bd:1s" data-a="pop"><img class="stk bob " src="st/fishbubble2.png" alt="" style="left:1740px;top:880px;width:140px;--r:0deg;transform:rotate(0deg);z-index:7;--d:1.9s;--bd:1.3s" data-a="pop">
+</section>
+
+<!-- 08 PHOTO -->
+<section class="slide" data-tr="fade" data-kick="<b>Part 02</b> · Nothing was faked" data-notes="<p>This is one of my favorite clues. The left one is the original photo: a club trip to see ginkgo trees, six friends together.</p><p>The right one is how it spread online: cropped only to her body, with red circles, posted as her “old photo.” Which is slut-shaming.</p><p>Nothing in this photo is fake. It's only <b>cut</b>. Like the Fat Cat case — the screenshots were real, but only half. And in my game, you can find the original photo in her album — if you go to look.</p>">
+  <div class="duo" style="left:96px;top:150px;width:900px;height:675px;--d:.2s" data-a="fade"><img src="img/club_group_photo.jpg" alt="Original club trip group photo of six friends under ginkgo trees"><div class="cropbox" style="--ci:26% 34% 0% 43%"></div></div>
+  <div class="capt" style="left:96px;top:840px" data-a="fade">ORIGINAL · 啾啾空间相册 · 银杏社秋游 · 2010.11.06</div>
+  <div class="duo" style="left:1040px;top:150px;width:380px;height:675px;--d:3s" data-a="right"><img src="img/crop_legs.jpg" alt="The same photo cropped to her body with circles drawn on it"></div>
+  <div class="capt" style="left:1040px;top:840px;--d:3.2s" data-a="fade">REPOSTED · 回声日报 · "她的旧照"</div>
+  <img class="stk " src="st/clip.png" alt="" style="left:1210px;top:110px;width:70px;--r:10deg;transform:rotate(10deg);z-index:8;--d:3.3s;--bd:0s" data-a="pop"><img class="stk " src="st/duotianshi.png" alt="" style="left:1480px;top:860px;width:330px;--r:0deg;transform:rotate(0deg);z-index:6;--d:4.4s;--bd:0s" data-a="pop">
+  <div class="mega" style="left:1460px;top:170px;font-size:118px;--d:3.6s" data-a="rise">Nothing<br>is fake.</div>
+  <div class="mega outline" style="left:1460px;top:500px;font-size:118px;-webkit-box-reflect:unset;--d:4.1s" data-a="rise">Only<br>cut.</div>
+</section>
+
+<!-- 09 ART -->
+<section class="slide blue" data-tone="blue" data-tr="wipe" data-kick="<b>Part 02</b> · Art direction" data-notes="<p>For the art, I rebuilt the Chinese internet around 2010: the pink glitter blog space, the forum, the old video site with pixel grass banner, the hot search list.</p><p>Why retro? Because 2008 to 2012 is when this kind of pile-on started — screenshots, reposts, human-flesh search. And it's also the internet of my childhood. So the outside looks cute and nostalgic, but inside it's horror.</p><p>Everything is homage — all names and logos are made up by me. The photos look like 2010 phone cameras, low quality with the orange date stamp.</p>">
+  <div class="gridbg"></div>
+  <div class="mega chrome" style="left:96px;top:150px;font-size:112px;--d:.2s" data-a="rise">Cute outside.</div>
+  <div class="mega" style="left:96px;top:270px;font-size:112px;-webkit-box-reflect:unset;--d:.45s" data-a="rise"><span class="outline">Horror inside.</span></div>
+  <p class="p" style="left:100px;top:520px;width:640px;--d:.8s" data-a="up">2008–2012 is when the pile-on was born: <em>the screenshot, the repost, the human-flesh search.</em> It's also the internet I grew up with.</p>
+  
+  <div class="win shot" style="left:900px;top:150px;width:460px;height:340px;--d:.8s" data-a="up"><div class="tb"><span>啾啾空间 · after QQ空间</span><i><b></b></i></div><img src="img/qz.jpg" alt="A pink glitter personal blog"></div>
+  <div class="win shot" style="left:1390px;top:200px;width:440px;height:320px;--d:1.05s" data-a="up"><div class="tb"><span>叽喳 · after Weibo</span><i><b></b></i></div><img src="img/jz.jpg" alt="A trending topics list"></div>
+  <div class="win shot" style="left:900px;top:560px;width:460px;height:340px;--d:1.3s" data-a="up"><div class="tb"><span>弹弹 · after early Bilibili</span><i><b></b></i></div><img src="img/dd.jpg" alt="A video site"></div>
+  <div class="win shot" style="left:1410px;top:590px;width:420px;height:310px;--d:1.55s" data-a="up"><div class="tb"><span>同窗网 · after Renren</span><i><b></b></i></div><img src="img/tc.jpg" alt="A real-name social network"></div>
+  <i class="sp w" style="left:1840px;top:110px;width:46px;height:46px;--d:1.6s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp w" style="left:820px;top:920px;width:36px;height:36px;--d:1.9s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+  <img class="stk bob " src="st/cdnotes.png" alt="" style="left:760px;top:90px;width:200px;--r:-10deg;transform:rotate(-10deg);z-index:7;--d:1.9s;--bd:1s" data-a="pop"><img class="stk " src="st/musicfile.png" alt="" style="left:1320px;top:480px;width:110px;--r:8deg;transform:rotate(8deg);z-index:7;--d:2.1s;--bd:0s" data-a="pop"><img class="stk bob " src="st/speech.png" alt="" style="left:1780px;top:500px;width:120px;--r:0deg;transform:rotate(0deg);z-index:7;--d:2.2s;--bd:0.8s" data-a="pop"><img class="stk bob " src="st/bubbles.png" alt="" style="left:820px;top:520px;width:150px;--r:0deg;transform:rotate(0deg);z-index:7;--d:2.3s;--bd:1.3s" data-a="pop"><img class="stk " src="st/playbtn.png" alt="" style="left:1250px;top:880px;width:150px;--r:0deg;transform:rotate(0deg);z-index:7;--d:2.4s;--bd:0s" data-a="pop"><img class="stk bob " src="st/shell.png" alt="" style="left:560px;top:880px;width:170px;--r:-8deg;transform:rotate(-8deg);z-index:7;--d:2.5s;--bd:1s" data-a="pop"><img class="stk " src="st/waterfish.png" alt="" style="left:0px;top:900px;width:560px;--r:0deg;transform:rotate(0deg);z-index:5;--d:2.6s;--bd:0s" data-a="pop"><img class="stk tile" src="st/bg_notes.jpg" alt="" style="left:150px;top:770px;width:280px;--r:-5deg;transform:rotate(-5deg);z-index:6;--d:2.0s;--bd:0s" data-a="pop">
+</section>
+
+<!-- 10 NO RIGHT ANSWER -->
+<section class="slide" data-tr="fade" data-kick="<b>Part 02</b> · No right answer" data-notes="<p>One thing I want to say clearly: <b>there is no really correct option in this game.</b></p><p>Because in the internet age, one person's power is very, very small. You can't change what the whole internet thinks. You can't save her from millions of people.</p><p>So the endings are not about her. <b>They are about you</b> — what you clicked, during these five days.</p>">
+  <p class="p" style="left:96px;top:170px;width:1300px;font-size:46px;--d:.2s" data-a="up">One person's power is very small. <span class="dim">You can't change what the whole internet thinks. You can't save her from millions of people.</span></p>
+  <div class="mega outline" style="left:90px;top:420px;font-size:210px;-webkit-box-reflect:unset;--d:.8s" data-a="rise">It's not about her.</div>
+  <div class="mega" style="left:90px;top:640px;font-size:210px;--d:1.3s" data-a="rise">It's about you.</div>
+  <img class="stk " src="st/ipod.png" alt="" style="left:1620px;top:230px;width:280px;--r:0deg;transform:rotate(0deg);z-index:4;--d:1.8s;--bd:0s" data-a="pop"><img class="stk tile" src="st/angel.jpg" alt="" style="left:1450px;top:40px;width:220px;--r:-6deg;transform:rotate(-6deg);z-index:3;--d:2.1s;--bd:0s" data-a="pop"><i class="sp " style="left:1720px;top:880px;width:80px;height:80px;--d:2.2s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp " style="left:1820px;top:830px;width:30px;height:30px;--d:2.4s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i>
+</section>
+
+<!-- 11 PROCESS -->
+<section class="slide" data-tr="wipe" data-kick="<b>Part 03</b> · How I made it" data-notes="<p>Now a little bit about my process. Honestly, at first I didn't know how to make a “monster” game at all.</p><p>My first idea was an archivist game in a Chinese residential compound. Then I changed to a magical-girl cult game, Rules of Starlight — because at that time I was watching a lot of tokusatsu, and I wanted to make something pure horror. But after a while I found it's not really me.</p><p>So on December 1st I changed to Top Comment. And I know — a game about cyberbullying, a lot of people already made it before. Mine is just the super 无语 version. 无语 means something is so ridiculous, you have nothing to say.</p><p>And to be honest, what you see today is my <b>first version</b>. The time is really tight, so I'm still not sure which game form is the most interactive. Maybe the final game will look quite different.</p>">
+  <h1 class="h" style="left:96px;top:140px;font-size:72px;--d:.2s" data-a="up">How do you even make <em>a monster game?</em></h1>
+  <div class="flow" style="left:96px;top:330px;width:560px">
+    <div class="fl" style="--d:.7s" data-a="left"><b>IDEA 1</b><p>An archivist game in a Chinese residential compound.</p></div>
+    <div class="fl" style="--d:1.1s" data-a="left"><b>IDEA 2</b><p>A magical-girl cult game, <i>Rules of Starlight</i>. <span>I was watching a lot of tokusatsu and wanted pure horror — but it's not really me.</span></p></div>
+    <div class="fl hot" style="--d:1.5s" data-a="left"><b>IDEA 3</b><p>热评 Top Comment. <span>Closer to real life, closer to me.</span></p></div>
+  </div>
+  <div class="pin pol" style="left:720px;top:400px;width:236px;--r:4deg;transform:rotate(4deg);--d:1.2s" data-a="pop"><i class="tack"></i><div class="duo" style="position:relative;width:216px;height:200px"><img src="img/c_balala.jpg" alt="A frame from a Chinese children's tokusatsu show"></div><div class="pc" style="font-size:24px">what I was watching</div></div>
+  <img class="stk tile" src="st/g_desk.jpg" alt="" style="left:600px;top:700px;width:190px;--r:-5deg;transform:rotate(-5deg);z-index:4;--d:2.2s;--bd:0s" data-a="pop"><img class="stk tile" src="st/g_track.jpg" alt="" style="left:800px;top:690px;width:190px;--r:4deg;transform:rotate(4deg);z-index:4;--d:2.4s;--bd:0s" data-a="pop"><img class="stk bob " src="st/pills.png" alt="" style="left:1700px;top:250px;width:190px;--r:8deg;transform:rotate(8deg);z-index:7;--d:2.6s;--bd:1s" data-a="pop"><img class="stk tile" src="st/supps.jpg" alt="" style="left:1780px;top:610px;width:120px;--r:-6deg;transform:rotate(-6deg);z-index:7;--d:2.8s;--bd:0s" data-a="pop">
+  <div class="honest" style="--d:2s" data-a="right">
+    <div class="k">HONESTLY</div>
+    <p>Yes, a game about cyberbullying — <span>a lot of people already made one.</span></p>
+    <p class="big">Mine is the super <b>无语</b> version.</p>
+    <p class="small">无语 = so ridiculous, you have nothing to say.</p>
+  </div>
+  <div class="v1" style="--d:2.8s" data-a="up"><b>Version 1</b><span>What you see today is my first playable version. Time is tight — I'm still testing which form feels the most interactive, so the final game may look different.</span></div>
+</section>
+
+<!-- 12 HARD + LEARNED -->
+<section class="slide blue" data-tr="wipe" data-kick="<b>Part 03</b> · What was hard, what I learned" data-notes="<p>What was hard? I wanted to make a game that everyone can get into — where you can really feel how strong one small click is. But honestly, I know the Chinese internet much better than the American or European internet. So all the cases, the slang and the platforms are Chinese, and I worry some of you will feel far from it. The translation button helps, but some feelings are really hard to translate.</p><p>And also, the truth has to hide in a lot of noise — but if it's too hidden, the player just gets lost.</p><p>What I learned: making a game is really not simple. I already knew that before, but when I actually did it myself, there were so many more things to think about. And I had to keep asking people to play-test it, again and again.</p><p>But the most important thing: <b>to make one rumor in my game look real, I had to know the whole story first</b> — every chat, every date, every side of it. And on the internet, we do the exact opposite. We judge first, and maybe we never read the whole story.</p>">
+  <div class="half l">
+    <h3 style="--d:.2s" data-a="rise">What was hard</h3>
+    <div class="ch" style="--d:.6s" data-a="up"><b>01 · EVERYONE, NOT ONLY CHINESE PLAYERS</b><p>I want everyone to get into it and feel how strong one click is — <span>but I know the Chinese internet much better than the Western one.</span></p></div>
+    <div class="ch" style="--d:.9s" data-a="up"><b>02 · SOME FEELINGS DON'T TRANSLATE</b><p>Every post has a translate button. <span>But 捞女, 开盒, 吃瓜 — the feeling is still hard to carry over.</span></p></div>
+    <div class="ch" style="--d:1.2s" data-a="up"><b>03 · NOISE VS. LOST</b><p>The truth must hide in noise — <span>too hidden, and players just get lost.</span></p></div>
+  </div>
+  <div class="half r">
+    <h3 style="--d:1.5s" data-a="rise">What I learned</h3>
+    <img class="stk bob " src="st/drop.png" alt="" style="left:820px;top:880px;width:110px;--r:0deg;transform:rotate(0deg);z-index:7;--d:3s;--bd:1s" data-a="pop"><img class="stk bob " src="st/clover.png" alt="" style="left:780px;top:40px;width:130px;--r:10deg;transform:rotate(10deg);z-index:7;--d:3.2s;--bd:1.2s" data-a="pop">
+    <div class="ch" style="--d:1.9s" data-a="up"><b>01</b><p>Making a game is really not simple. <span>I knew it before — but doing it myself, there's so much more to think about.</span></p></div>
+    <div class="ch" style="--d:2.2s" data-a="up"><b>02</b><p>Playtest, change, playtest again. <span>Again and again.</span></p></div>
+    <div class="ch key" style="--d:2.7s" data-a="up"><b>03 · THE MOST IMPORTANT</b><p>To make one rumor look real, <em>I had to know the whole story first.</em> <span>Online, we do the opposite — we judge first, and maybe never read the whole story.</span></p></div>
+  </div>
+</section>
+
+<!-- 13 PROGRESS -->
+<section class="slide" data-tr="wipe" data-kick="<b>Part 04</b> · Where I am now" data-notes="<p>Where I am now: the game is mostly built. The computer, all six apps, five days of content, the clue system, the horror events and the five endings. And you can turn on English translation for every post, so you guys can play it too.</p><p>Before December 16th, I will do playtesting, fix bugs, and adjust the pacing. And I'm making a <b>zine that looks like a newspaper</b> — like a printed tabloid of these five days. And then the reflection paper.</p>">
+  <div class="bgfull" style="top:auto;height:120px;bottom:0"><img src="st/bg_colorstars.jpg" alt=""></div>
+  <div class="mega" style="left:90px;top:150px;font-size:170px;--d:.2s" data-a="rise">Version 1</div>
+  <img class="stk bob " src="st/startbtn.png" alt="" style="left:1560px;top:780px;width:260px;--r:0deg;transform:rotate(0deg);z-index:7;--d:2.5s;--bd:1s" data-a="pop"><img class="stk bob " src="st/playbtn.png" alt="" style="left:1700px;top:120px;width:130px;--r:0deg;transform:rotate(0deg);z-index:7;--d:2.7s;--bd:1.4s" data-a="pop">
+  <div class="mega outline" style="left:880px;top:150px;font-size:170px;-webkit-box-reflect:unset;--d:.45s" data-a="rise">is playable.</div>
+  <div class="prog">
+    <div>
+      <h3 style="--d:.8s" data-a="fade">DONE</h3>
+      <div class="it" style="--d:.9s" data-a="left"><span class="ck">■</span><p>The computer + all six apps</p></div>
+      <div class="it" style="--d:1.05s" data-a="left"><span class="ck">■</span><p>Five days of posts, chats, videos <span>· 80+ threads</span></p></div>
+      <div class="it" style="--d:1.2s" data-a="left"><span class="ck">■</span><p>Clue notebook, true / fake rumors</p></div>
+      <div class="it" style="--d:1.35s" data-a="left"><span class="ck">■</span><p>Horror events + endings</p></div>
+      <div class="it" style="--d:1.5s" data-a="left"><span class="ck">■</span><p>English translation <span>· for every post</span></p></div>
+    </div>
+    <div>
+      <h3 style="--d:1.6s" data-a="fade">BEFORE DEC 16</h3>
+      <div class="it" style="--d:1.7s" data-a="right"><span class="ck">□</span><p>Playtesting with friends</p></div>
+      <div class="it" style="--d:1.85s" data-a="right"><span class="ck">□</span><p>Try a more interactive form <span>· if time allows</span></p></div>
+      <div class="it" style="--d:2s" data-a="right"><span class="ck">□</span><p>Zine <span>· looks like a newspaper</span></p></div>
+      <div class="it" style="--d:2.15s" data-a="right"><span class="ck">□</span><p>Reflection paper</p></div>
+      <div class="it" style="--d:2.3s" data-a="right"><span class="ck">◆</span><p>Final submission <span>· Dec 16</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 CLOSE -->
+<section class="slide blue" data-tone="blue" data-tr="wipe" data-kick="" data-notes="<p>So, the last thing I want to say. I'm not trying to tell anyone what is right or wrong. I just hope next time before you click like, you can <b>wait one second, and think by yourself.</b></p><p>Thank you! I really want your feedback — especially about the endings, and if the English version is easy to follow.</p>">
+  <div class="bgfull wash"><img src="st/bg_stop.jpg" alt=""></div><div class="bgfull" style="background:linear-gradient(180deg,rgba(29,60,255,.6),rgba(29,60,255,.2) 50%,rgba(29,60,255,.65))"></div>
+  <p class="p" style="left:0;right:0;top:200px;text-align:center;font-style:italic;font-size:52px;--d:.2s" data-a="up">Before you click like —</p>
+  <div class="cl-big mega chrome" style="position:absolute;--d:.6s" data-a="rise">Wait one second.</div>
+  <p class="p" style="left:0;right:0;top:700px;text-align:center;font-style:italic;font-size:52px;--d:1.4s" data-a="up">And think by yourself.</p>
+  <p class="lab" style="left:0;right:0;top:900px;text-align:center;--d:2s" data-a="fade"><span class="cnb" style="font-size:34px;letter-spacing:.1em;color:#fff">热评</span><br><br>THANK YOU · QUESTIONS & FEEDBACK WELCOME</p>
+  <i class="sp w" style="left:260px;top:250px;width:70px;height:70px;--d:1.6s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp w" style="left:1600px;top:780px;width:90px;height:90px;--d:1.9s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><i class="sp w" style="left:1700px;top:700px;width:30px;height:30px;--d:2.2s" data-a="twinkle"><svg class="spk" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></i><img class="stk bob " src="st/bubbles2.png" alt="" style="left:120px;top:700px;width:200px;--r:0deg;transform:rotate(0deg);z-index:7;--d:2.4s;--bd:1s" data-a="pop"><img class="stk bob " src="st/heart.png" alt="" style="left:1650px;top:140px;width:170px;--r:12deg;transform:rotate(12deg);z-index:7;--d:2.6s;--bd:1.3s" data-a="pop">
+</section>
+
+<div id="grain"></div>
+</div>
+
+<div id="ui"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="noteBtn">NOTES</button><button id="fsBtn">FULL</button></div>
+<div id="notes" hidden></div>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const frame = $('#frame'), slides = [...document.querySelectorAll('.slide')], total = slides.length - 1;
+  const kick = $('#kick'), pn = $('#pn'), notes = $('#notes'), gate = $('#gate');
+  let cur = -1, timers = [], showNotes = false;
+  function fit() { document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  addEventListener('resize', fit); fit();
+  function counters(sl, t0) {
+    sl.querySelectorAll('.count').forEach(c => {
+      const to = +c.dataset.to, base = performance.now() + t0 * 1000, start = base + (+c.dataset.at || 0), plus = c.dataset.plus ? base + +c.dataset.plus : 0;
+      const tick = now => {
+        if (!sl.classList.contains('on')) return;
+        const p = Math.min(Math.max((now - start) / 1600, 0), 1);
+        let v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (plus && now >= plus) v = to + 1;
+        c.textContent = v.toLocaleString('en-US');
+        if (p < 1 || (plus && now < plus)) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  const T0 = { fade: .3, wipe: .45, none: 0 }, DUR = { fade: 1000, wipe: 1000, none: 0 };
+  function clean(s) { s.classList.remove('active', 'on', 'in-fade', 'out-fade', 'in-wipe', 'out-wipe'); s.style.zIndex = ''; s.style.removeProperty('--t0'); }
+  function go(i, instant) {
+    i = Math.max(0, Math.min(total, i));
+    if (i === cur && !instant) return;
+    timers.forEach(clearTimeout); timers = [];
+    const out = cur >= 0 ? slides[cur] : null, inc = slides[i];
+    const tr = instant || !out ? 'none' : (i < cur ? 'fade' : inc.dataset.tr || 'fade');
+    const t0 = T0[tr], dur = DUR[tr];
+    cur = i;
+    slides.forEach(s => { if (s !== inc && s !== out) clean(s); });
+    clean(inc); void inc.offsetWidth;
+    inc.style.setProperty('--t0', t0 + 's');
+    inc.classList.add('active', 'on'); if (tr !== 'none') inc.classList.add('in-' + tr);
+    inc.style.zIndex = 2;
+    if (out && out !== inc) { out.classList.add('out-' + tr); out.style.zIndex = 1; timers.push(setTimeout(() => clean(out), dur + 40)); }
+    timers.push(setTimeout(() => inc.classList.remove('in-' + tr), dur + 60));
+    frame.classList.toggle('onblue', inc.dataset.tone === 'blue');
+    kick.style.opacity = 0;
+    timers.push(setTimeout(() => { kick.innerHTML = inc.dataset.kick || ''; kick.style.opacity = 1; }, t0 * 1000 + 150));
+    pn.textContent = i > 1 ? String(i - 1).padStart(2, '0') + ' / ' + String(total - 1).padStart(2, '0') : '';
+    counters(inc, t0);
+    notes.innerHTML = '<b>SPEAKER NOTES · ' + String(i).padStart(2, '0') + '</b>' + (inc.dataset.notes || '');
+    notes.hidden = !showNotes;
+    try { history.replaceState(null, '', '#s' + i); } catch (e) {}
+  }
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
+  const replay = () => { const c = cur; cur = -1; go(c, true); };
+  function toggleFs() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); } catch (e) {} }
+  addEventListener('keydown', e => {
+    if (!gate.hidden) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); begin(); } return; }
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key.toLowerCase() === 'r') replay();
+    else if (e.key.toLowerCase() === 'n') { showNotes = !showNotes; notes.hidden = !showNotes; }
+    else if (e.key.toLowerCase() === 'f') toggleFs();
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(total);
+  });
+  document.addEventListener('click', e => { if (e.target.closest('button,#notes,#gate')) return; next(); });
+  $('#next').onclick = next; $('#prev').onclick = prev;
+  $('#noteBtn').onclick = () => { showNotes = !showNotes; notes.hidden = !showNotes; };
+  $('#fsBtn').onclick = toggleFs;
+  const m = /^#s(\d+)$/.exec(location.hash), start = m ? +m[1] : 0;
+  function begin() { gate.hidden = true; go(start, start !== 0); }
+  gate.addEventListener('click', e => { e.stopPropagation(); begin(); });
+}
+</script>
+</body>
+</html>

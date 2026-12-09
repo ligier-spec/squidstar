@@ -37,7 +37,7 @@ const sp=(id,o)=>{DB.spaces[id]=DB.spaces[id]||{title:U(id).n+'的空间',theme:
 sp('tang',{day:1,ord:6,t:'302宿舍期末前的最后一顿火锅！！考完再来',img:'g_hotpot',cm:[['tao','我的脸好大'],['yu','谁拍的，糊了']]});
 sp('tao',{day:1,ord:2,t:'和闺蜜的日常 (｡･ω･｡)',img:'g_self2',cm:[['n13','好看！'],['tang','滤镜开太大了']]});
 sp('yu',{day:2,ord:5,t:'下雪了，路灯下面好安静',img:'g_snow',cm:[['tang','文艺青年'],['tao','冷死了不想出门']]});
-sp('me',{day:2,date:'12月2日',t:'今日份续命',img:'g_milktea'});
+sp('me',{day:2,date:'12月2日',t:'今日份续命：凌晨一点的书桌',img:'g_desk'});
 sp('bz',{day:3,ord:3,t:'图书馆三楼，没有一个空位',img:'g_library',cm:[['n2','占座的人能不能自觉一点']]});
 sp('tang',{day:4,ord:3,t:'外卖挂门上了，舍友帮我拿一下谢谢！！',img:'g_takeout',cm:[['yu','拿了，你欠我一杯奶茶']]});
 sp('yu',{day:5,ord:4,t:'银杏叶都落完了',img:'g_ginkgo'});
