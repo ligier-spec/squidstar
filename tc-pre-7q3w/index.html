@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Top Comment 热评 · Presentation</title>
 <meta name="claude:search" content="A cinematic presentation deck for a student horror game called Top Comment (热评), about online pile-ons on the Chinese internet. Y2K editorial look in electric blue and white: huge condensed headlines with reflections, blue duotone photos, sparkles, tiny serif captions and a clue board of news screenshots. Click or use arrow keys to advance; press N for speaker notes.">
@@ -167,6 +167,13 @@ img{display:block;max-width:none}
 .hfs{position:absolute;left:96px;top:180px;font:900 290px/1 var(--cn);color:var(--blue);letter-spacing:.02em;-webkit-box-reflect:below -.04em linear-gradient(transparent 55%,rgba(255,255,255,.45))}
 
 /* photo */
+.chat{padding:16px 20px 20px;display:flex;flex-direction:column;gap:9px;font:21px/1.35 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--ice)}
+.chat .cb{align-self:flex-start;max-width:82%;background:#fff;border:1.5px solid var(--baby);border-radius:14px;padding:7px 14px}
+.chat .cb.me{align-self:flex-end;background:var(--blue);border-color:var(--blue);color:#fff}
+.chat .cb.pay{background:#fff3d6;border-color:#f3c36b;font-size:18px}
+.chat .cb.wall{align-self:stretch;max-width:none;background:#fff;border:2px solid #e23;color:#e23;font-weight:700;margin-top:6px}
+.chat .cd{align-self:center;font:13px/1 var(--mono);letter-spacing:.12em;color:var(--mute);margin:4px 0}
+.chat .cutzone{display:flex;flex-direction:column;gap:9px;outline:3px dashed #e23;outline-offset:6px;border-radius:4px}
 .cropbox{position:absolute;border:3px dashed #fff;opacity:0;z-index:2}
 .slide.on .cropbox{animation:cropIn 1.6s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--t0) + 1.4s)}
 @keyframes cropIn{0%{opacity:0;inset:0}30%{opacity:1;inset:0}100%{opacity:1;inset:var(--ci)}}
@@ -362,15 +369,15 @@ img{display:block;max-width:none}
   <img class="stk bob " src="st/fishbubble.png" alt="" style="left:990px;top:760px;width:180px;--r:0deg;transform:rotate(0deg);z-index:7;--d:1.6s;--bd:1s" data-a="pop"><img class="stk bob " src="st/fishbubble2.png" alt="" style="left:1740px;top:880px;width:140px;--r:0deg;transform:rotate(0deg);z-index:7;--d:1.9s;--bd:1.3s" data-a="pop">
 </section>
 
-<!-- 08 PHOTO -->
-<section class="slide" data-tr="fade" data-kick="<b>Part 02</b> · Nothing was faked" data-notes="<p>This is one of my favorite clues. The left one is the original photo: a club trip to see ginkgo trees, six friends together.</p><p>The right one is how it spread online: cropped only to her body, with red circles, posted as her “old photo.” Which is slut-shaming.</p><p>Nothing in this photo is fake. It's only <b>cut</b>. Like the Fat Cat case — the screenshots were real, but only half. And in my game, you can find the original photo in her album — if you go to look.</p>">
-  <div class="duo" style="left:96px;top:150px;width:900px;height:675px;--d:.2s" data-a="fade"><img src="img/club_group_photo.jpg" alt="Original club trip group photo of six friends under ginkgo trees"><div class="cropbox" style="--ci:26% 34% 0% 43%"></div></div>
-  <div class="capt" style="left:96px;top:840px" data-a="fade">ORIGINAL · 啾啾空间相册 · 银杏社秋游 · 2010.11.06</div>
-  <div class="duo" style="left:1040px;top:150px;width:380px;height:675px;--d:3s" data-a="right"><img src="img/crop_legs.jpg" alt="The same photo cropped to her body with circles drawn on it"></div>
-  <div class="capt" style="left:1040px;top:840px;--d:3.2s" data-a="fade">REPOSTED · 回声日报 · "她的旧照"</div>
-  <img class="stk " src="st/clip.png" alt="" style="left:1210px;top:110px;width:70px;--r:10deg;transform:rotate(10deg);z-index:8;--d:3.3s;--bd:0s" data-a="pop"><img class="stk " src="st/duotianshi.png" alt="" style="left:1480px;top:860px;width:330px;--r:0deg;transform:rotate(0deg);z-index:6;--d:4.4s;--bd:0s" data-a="pop">
-  <div class="mega" style="left:1460px;top:170px;font-size:118px;--d:3.6s" data-a="rise">Nothing<br>is fake.</div>
-  <div class="mega outline" style="left:1460px;top:500px;font-size:118px;-webkit-box-reflect:unset;--d:4.1s" data-a="rise">Only<br>cut.</div>
+<!-- 08 CHAT -->
+<section class="slide" data-tr="fade" data-kick="<b>Part 02</b> · Half a chat" data-notes="<p>This is one of my favorite clues. On the right is what everyone saw first: a post on the campus wall, “I was strung along by a girl for three months,” with a chat screenshot. She says “let's just be friends,” right after he buys her milk tea. Everyone thinks: she took his stuff, then rejected him.</p><p>On the left is the full chat. In September, she paid back the milk tea money the same day. In October, she already said no. In November, she said no again. The post only cut <b>the last four lines</b>.</p><p>Nothing in this chat is fake. It's only <b>half</b>. Exactly like the Fat Cat case — the screenshots were real, but only half. And in my game, you can find the full chat — if you go to look.</p>">
+  <div class="win" style="left:96px;top:120px;width:700px;--d:.2s" data-a="up"><div class="tb"><span>FULL CHAT — 完整聊天记录</span><i><b></b><b></b></i></div><div class="chat"><div class="cd">9月27日 · Sep 27</div><div class="cb me">请你喝奶茶！祝我们双排顺利</div><div class="cb">谢谢！钱转你啦～</div><div class="cb pay">[转账] ¥18.00 · 已被对方领取</div><div class="cd">10月26日 · Oct 26</div><div class="cb me">其实我一直挺喜欢你的</div><div class="cb">谢谢你……但是我对你没有那个意思。我们还是当队友吧</div><div class="cd">11月20日 · Nov 20</div><div class="cb me">书到了吗，你上次说想看的那本</div><div class="cb">这个太贵重了。我说过我们只是朋友，书我还给你吧</div><div class="cd">11月30日 · Nov 30</div><div class="cutzone"><div class="cb me">今晚还一起打吗 带你上星耀</div><div class="cb">好呀谢谢！你请的奶茶也太好喝了</div><div class="cb me">那周末一起去看电影？</div><div class="cb">我觉得我们还是做朋友比较好…对不起</div></div></div></div>
+  <div class="capt" style="left:96px;top:950px;--d:.6s" data-a="fade">ORIGINAL · she paid back the milk tea · she said no, three times</div>
+  <div class="win" style="left:880px;top:330px;width:520px;--d:2.6s" data-a="right"><div class="tb"><span>湖畔校园墙 · 投稿</span><i><b></b><b></b></i></div><div class="chat"><div class="cd">✂ - - - - - - - - - -</div><div class="cb me">今晚还一起打吗 带你上星耀</div><div class="cb">好呀谢谢！你请的奶茶也太好喝了</div><div class="cb me">那周末一起去看电影？</div><div class="cb">我觉得我们还是做朋友比较好…对不起</div><div class="cb wall">【墙君代发】求助｜被一个女生吊了三个月，该怎么办？</div></div></div>
+  <div class="capt" style="left:880px;top:755px;--d:2.9s" data-a="fade">REPOSTED · only the last four lines</div>
+  <img class="stk " src="st/clip.png" alt="" style="left:1300px;top:290px;width:70px;--r:10deg;transform:rotate(10deg);z-index:8;--d:3s;--bd:0s" data-a="pop"><img class="stk " src="st/duotianshi.png" alt="" style="left:1480px;top:860px;width:330px;--r:0deg;transform:rotate(0deg);z-index:6;--d:4.4s;--bd:0s" data-a="pop">
+  <div class="mega" style="left:1460px;top:170px;font-size:118px;--d:3.4s" data-a="rise">Nothing<br>is fake.</div>
+  <div class="mega outline" style="left:1460px;top:500px;font-size:118px;-webkit-box-reflect:unset;--d:3.9s" data-a="rise">Only<br>half.</div>
 </section>
 
 <!-- 09 ART -->
