@@ -11,11 +11,12 @@
   {
     const q = new URLSearchParams(location.search);
     if (q.has('admin')) { ls.set('sq_admin', q.get('admin')); q.delete('admin'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash) }
-    if (q.has('logout')) { ls.del('sq_admin'); history.replaceState(null, '', location.pathname + location.hash) }
+    if (q.has('logout')) { ls.del('tk_key'); history.replaceState(null, '', location.pathname + location.hash) }
   }
   const key = () => ls.get('sq_admin') || '';
+  const tkKey = () => ls.get('tk_key') || '';
   async function api(path, opt = {}) {
-    const r = await fetch('/api/' + path, Object.assign({}, opt, { headers: Object.assign({ 'x-admin-key': key() }, opt.headers || {}) }));
+    const r = await fetch('/api/' + path, Object.assign({}, opt, { headers: Object.assign({ 'x-admin-key': key(), 'x-tk-key': tkKey() }, opt.headers || {}) }));
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
     return j;
@@ -53,7 +54,7 @@
   };
   const assets = {
     async upload(blob) {
-      const r = await fetch('/api/media', { method: 'POST', headers: { 'x-admin-key': key(), 'content-type': blob.type || 'image/webp' }, body: blob });
+      const r = await fetch('/api/media', { method: 'POST', headers: { 'x-admin-key': key(), 'x-tk-key': tkKey(), 'content-type': blob.type || 'image/webp' }, body: blob });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error === 'too large' ? '图片太大了' : (j.error || 'HTTP ' + r.status));
       return { id: j.id, url: j.url };
@@ -69,7 +70,8 @@
 
   // ---- lock screen
   let authP = null;
-  const authed = () => authP || (authP = key() ? api('auth').then(j => !!j.ok).catch(() => false) : Promise.resolve(false));
+  let isSet = true;
+  const authed = () => authP || (authP = api('tkauth').then(j => { isSet = !!j.set; return !!j.ok }).catch(() => false));
   function lock() {
     if (document.getElementById('tkLock')) return;
     const d = document.createElement('div'); d.id = 'tkLock';
@@ -79,14 +81,24 @@
 #tkLock input{width:100%;font:16px system-ui;padding:10px 12px;border:2px solid #9a6a4a;border-radius:10px;margin-bottom:12px;background:#fff}
 #tkLock button{min-height:44px;width:100%;border:2.5px solid #9a6a4a;border-radius:14px;background:#f6b8c8;color:#5a2a3a;font:inherit;font-size:17px;cursor:pointer}
 #tkLock .e{color:#c9567f;font-size:14px;min-height:1.4em}#tkLock a{color:#c9567f;font-size:14px}</style>
-<form><div style="font-size:44px">🍓🔒</div><h2>小鱿鱼的私人小店</h2><p>这里只给店长看哦～输入店长密码就能进</p>
-<input type="password" autocomplete="current-password" aria-label="店长密码" placeholder="店长密码"><div class="e" role="alert"></div><button>开门 ♥</button><p style="margin-top:14px"><a href="/">← 回 SQUID☆STAR</a></p></form>`;
+<form><div style="font-size:44px">🍓🔒</div><h2>小鱿鱼的私人小店</h2><p class="t"></p>
+<input type="password" class="p1" aria-label="店长密码" placeholder="店长密码"><input type="password" class="p2" autocomplete="new-password" aria-label="再输一次密码" placeholder="再输一次，确认一下" hidden><div class="e" role="alert"></div><button></button><p style="margin-top:14px"><a href="/">← 回 SQUID☆STAR</a></p></form>`;
     document.body.appendChild(d);
-    const f = d.querySelector('form'), inp = d.querySelector('input'), e = d.querySelector('.e');
+    const f = d.querySelector('form'), inp = d.querySelector('.p1'), inp2 = d.querySelector('.p2'), e = d.querySelector('.e');
+    d.querySelector('.t').textContent = isSet ? '这里只给店长看哦～输入店长密码就能进' : '第一次开店！给小店设一个只有你知道的密码吧（至少 6 位）';
+    d.querySelector('button').textContent = isSet ? '开门 ♥' : '设好密码，开店 ♥';
+    inp.autocomplete = isSet ? 'current-password' : 'new-password'; inp2.hidden = isSet;
     f.onsubmit = async ev => {
       ev.preventDefault(); e.textContent = '';
-      ls.set('sq_admin', inp.value.trim()); authP = null;
-      if (await authed()) location.reload(); else { ls.del('sq_admin'); authP = null; e.textContent = '密码不对哦，再试一次～' }
+      const pw = inp.value;
+      if (!isSet) {
+        if (pw.length < 6) { e.textContent = '密码至少要 6 位哦'; return }
+        if (pw !== inp2.value) { e.textContent = '两次输的不一样，再看看～'; return }
+        try { await api('tkauth', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pw }) }) }
+        catch (err) { e.textContent = '设密码没成功：' + err.message; return }
+      }
+      ls.set('tk_key', pw); authP = null;
+      if (await authed()) location.reload(); else { ls.del('tk_key'); authP = null; e.textContent = '密码不对哦，再试一次～' }
     };
     setTimeout(() => inp.focus(), 50);
   }
@@ -98,5 +110,5 @@
       return name === 'db' ? db : name === 'assets' ? assets : name === 'downloads' ? downloads : null;
     }
   };
-  window.TK = { authed, logout() { ls.del('sq_admin'); location.reload() } };
+  window.TK = { authed, logout() { ls.del('tk_key'); location.reload() } };
 })();

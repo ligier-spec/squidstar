@@ -22,11 +22,26 @@ const isAdmin = (req, env) => {
 };
 const str = (v, n) => String(v ?? '').slice(0, n);
 
+// Trinket Archive has its own owner password, chosen on the first visit; stored as a salted PBKDF2 hash.
+const b64 = u8 => btoa(String.fromCharCode(...u8));
+async function pbkdf2(pw, salt) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 100000 }, k, 256)));
+}
+async function tkRow(env) { return env.DB.prepare('SELECT salt, hash FROM tkpass WHERE id = 1').first() }
+async function isTk(req, env) {
+  const pw = req.headers.get('x-tk-key') || '';
+  if (!pw) return false;
+  const r = await tkRow(env);
+  return !!r && same(await pbkdf2(pw, r.salt), r.hash);
+}
+
 export async function onRequest({ request, env, params }) {
   if (!env.DB) return J({ error: 'D1 database is not bound as DB' }, 500);
   if (!ready) {
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY (col, id))').run();
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, mime TEXT NOT NULL, b64 TEXT NOT NULL, created INTEGER NOT NULL)').run();
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS tkpass (id INTEGER PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL)').run();
     ready = true;
   }
   const seg = [].concat(params.path || []);
@@ -34,6 +49,22 @@ export async function onRequest({ request, env, params }) {
   const admin = isAdmin(request, env);
 
   if (seg[0] === 'auth') return J({ ok: admin });
+  const tk = admin || await isTk(request, env);
+
+  if (seg[0] === 'tkauth') {
+    const row = await tkRow(env);
+    if (m === 'GET') return J({ set: !!row, ok: tk });
+    if (m === 'POST') {
+      // first visit: choose the password. Afterwards only someone already inside can change it.
+      if (row && !tk) return J({ error: 'forbidden' }, 403);
+      let pw = ''; try { pw = String((await request.json()).pw || '') } catch (e) {}
+      if (pw.length < 6 || pw.length > 200) return J({ error: 'too short' }, 400);
+      const salt = crypto.randomUUID();
+      await env.DB.prepare('INSERT INTO tkpass (id, salt, hash) VALUES (1, ?, ?) ON CONFLICT (id) DO UPDATE SET salt = excluded.salt, hash = excluded.hash').bind(salt, await pbkdf2(pw, salt)).run();
+      return J({ ok: true });
+    }
+    return J({ error: 'method not allowed' }, 405);
+  }
 
   // images the owner uploads from the review editor (stored as base64 in D1, served with long cache)
   if (seg[0] === 'media') {
@@ -45,7 +76,7 @@ export async function onRequest({ request, env, params }) {
       for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
       return new Response(out, { headers: { 'content-type': r.mime, 'cache-control': 'public, max-age=31536000, immutable' } });
     }
-    if (!admin) return J({ error: 'forbidden' }, 403);
+    if (!tk) return J({ error: 'forbidden' }, 403);
     if (m === 'POST' && !mid) {
       const mime = (request.headers.get('content-type') || '').split(';')[0];
       if (!/^image\/(webp|jpeg|png|gif)$/.test(mime)) return J({ error: 'bad type' }, 415);
@@ -62,7 +93,7 @@ export async function onRequest({ request, env, params }) {
 
   const [kind, col, id] = seg;
   if (!OWNER.has(col) && !OPEN.has(col) && !PRIVATE.has(col)) return J({ error: 'unknown collection' }, 404);
-  if (PRIVATE.has(col) && !admin) return J({ error: 'forbidden' }, 403);
+  if (PRIVATE.has(col) && !tk) return J({ error: 'forbidden' }, 403);
 
   if (kind === 'c' && m === 'GET') {
     if (col === 'visitors') {
@@ -84,13 +115,14 @@ export async function onRequest({ request, env, params }) {
   }
 
   if (m === 'DELETE') {
-    if (!admin) return J({ error: 'forbidden' }, 403);
+    if (!(PRIVATE.has(col) ? tk : admin)) return J({ error: 'forbidden' }, 403);
     await env.DB.prepare('DELETE FROM docs WHERE col = ? AND id = ?').bind(col, id).run();
     return J({ ok: true });
   }
 
   if (m === 'PUT') {
-    if ((OWNER.has(col) || PRIVATE.has(col)) && !admin) return J({ error: 'forbidden' }, 403);
+    if (OWNER.has(col) && !admin) return J({ error: 'forbidden' }, 403);
+    if (PRIVATE.has(col) && !tk) return J({ error: 'forbidden' }, 403);
     if (OPEN.has(col) && !admin && request.headers.get('x-uid') !== id) return J({ error: 'forbidden' }, 403);
     const text = await request.text();
     if (text.length > LIMIT[col]) return J({ error: 'too large' }, 413);
