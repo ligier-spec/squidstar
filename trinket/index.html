@@ -31,6 +31,9 @@ h1,h2,h3,.btn,.wt,.chip,nav a{font-family:"ZCOOL KuaiLe","PingFang SC",sans-seri
 .frame{position:fixed;inset:0;pointer-events:none;z-index:15;background:radial-gradient(circle at 50% 0,var(--pk2) 8px,transparent 9px) top left/20px 12px repeat-x,radial-gradient(circle at 50% 100%,var(--pk2) 8px,transparent 9px) bottom left/20px 12px repeat-x,radial-gradient(circle at 0 50%,var(--pk2) 8px,transparent 9px) top left/12px 20px repeat-y,radial-gradient(circle at 100% 50%,var(--pk2) 8px,transparent 9px) top right/12px 20px repeat-y}
 @media(max-width:600px){.frame{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.iv{position:relative;margin-bottom:10px}.iv img{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:10px;background:var(--soft)}
+.ivb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:2.5px solid var(--brown);background:var(--hatch),var(--pk);color:#5a2a3a;font-size:28px;line-height:1;cursor:pointer;box-shadow:2px 3px 0 #9a6a4a55}.ivb.l{left:6px}.ivb.r{right:6px}
+.ivn{position:absolute;right:8px;bottom:8px;background:#fffaf0e6;border:2px solid var(--brown);border-radius:10px;padding:0 8px;font-size:13px}
 </style>
 
 </head>
@@ -497,11 +500,14 @@ function editIp(d){
  const fm=$('#fm');$('#fCancel').onclick=closeOv;if(d.id)armDel($('#fDel'),async()=>{await del('ips',d.id);closeOv()});
  fm.onsubmit=async e=>{e.preventDefault();const f=new FormData(fm),o={createdAt:d.createdAt};['name','years','intro','history','notes','links'].forEach(k=>o[k]=String(f.get(k)||'').trim());const ex=d.id||(D.ips.find(x=>x.name===o.name)||{}).id;await put('ips',ex,o);encSel=o.name;closeOv();toast('档案存好了')}
 }
-function editInspo(x){
- x=x||{};let pics=(x.images||[]).map(i=>Object.assign({},i));
- openOv(x.id?'✎ 灵感':'＋ 贴一张灵感',`<form id="fm">${x.id&&pics[0]?'<img alt="" src="'+img(pics[0])+'" style="width:100%;max-height:50vh;object-fit:contain;border-radius:10px">':''}<div class="fg"><label>标题<input name="title" value="${esc(x.title)}"></label><label>分类<select name="kind">${opts(KINDS,x.kind)}</select></label><label>图片来源<input name="source" value="${esc(x.source)}"></label><label>标签（逗号分隔）<input name="tags" value="${esc((x.tags||[]).join(', '))}"></label></div>
+function editInspo(x,at){
+ x=x||{};let pics=(x.images||[]).map(i=>Object.assign({},i));at=Math.max(0,Math.min(at||0,pics.length-1));
+ const flat=[];[...D.inspo].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).forEach(e=>(e.images||[]).forEach((im,i)=>flat.push([e,i])));const pos=flat.findIndex(f=>f[0].id===x.id&&f[1]===at);
+ openOv(x.id?'✎ 灵感':'＋ 贴一张灵感',`<form id="fm">${x.id&&pics[0]?'<div class="iv"><img alt="" src="'+img(pics[at])+'">'+(flat.length>1?'<button type="button" class="ivb l" id="ivP" aria-label="上一张">‹</button><button type="button" class="ivb r" id="ivN" aria-label="下一张">›</button><span class="ivn">'+(pos+1)+' / '+flat.length+'</span>':'')+'</div>':''}<div class="fg"><label>标题<input name="title" value="${esc(x.title)}"></label><label>分类<select name="kind">${opts(KINDS,x.kind)}</select></label><label>图片来源<input name="source" value="${esc(x.source)}"></label><label>标签（逗号分隔）<input name="tags" value="${esc((x.tags||[]).join(', '))}"></label></div>
  <label class="fl">笔记<textarea name="note" rows="3">${esc(x.note)}</textarea></label><div class="fl">图片<input type="file" id="fImg" accept="image/*" multiple><div class="thumbs" id="thumbs"></div></div>
  <div class="row end">${x.id?'<button type="button" class="btn w" id="fDel">删除</button>':''}<button type="button" class="btn w" id="fCancel">取消</button><button class="btn" id="fSave">保存</button></div></form>`);
+ if($('#ivP')){const go=d=>{const f=flat[(pos+d+flat.length)%flat.length];editInspo(f[0],f[1])};$('#ivP').onclick=()=>go(-1);$('#ivN').onclick=()=>go(1);
+  const iv=$('.iv');let sx=null;iv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});iv.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)})}
  const fm=$('#fm');const th=()=>$('#thumbs').innerHTML=pics.map(p=>'<figure><img alt="" src="'+img(p)+'"></figure>').join('');th();
  $('#fImg').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;$('#fSave').disabled=true;toast('图片上传中…');pics=pics.concat(await upload(fs));$('#fSave').disabled=false;th()};
  $('#fCancel').onclick=closeOv;if(x.id)armDel($('#fDel'),async()=>{await del('inspo',x.id);closeOv()});
@@ -659,6 +665,7 @@ function heroBuild(){
   if(src){const im=new Image();im.onload=()=>{const k2=Math.max(164/im.width,164/im.height),w=im.width*k2,h=im.height*k2;g.save();g.beginPath();g.rect(18,16,164,164);g.clip();g.drawImage(im,18+(164-w)/2,16+(164-h)/2,w,h);g.restore();s.t.needsUpdate=true};im.src=src}
   else{g.font='80px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🎀',100,98)}
   g.fillStyle='#6b4430';g.font='22px "ZCOOL KuaiLe",sans-serif';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(String(item.name||'').slice(0,7),100,210);s.t.needsUpdate=true}
+ H.polPage=0;
  H.stock=()=>{const by=(a,b)=>(b.createdAt||0)-(a.createdAt||0);const own=D.items.filter(x=>kindOf(x)==='owned').sort(by),wish=D.items.filter(x=>kindOf(x)==='wish').sort(by);let oi=0,wi=0;
   slots.forEach((s,k)=>{const it=s.own?own[oi++]:wish[wi++];const key=it?it.id+'|'+(it.updatedAt||0):'e'+k;if(key===s.key)return;s.key=key;paintSlot(s,it,k)})};
  // =========== interior (360° room) ===========
@@ -717,7 +724,7 @@ function heroBuild(){
  const wrap=(g,t,x,y,mw,lh,max)=>{let line='',n=0;for(const ch of [...String(t||'')]){if(ch==='\n'||g.measureText(line+ch).width>mw){g.fillText(line,x,y+n*lh);line=ch==='\n'?'':ch;if(++n>=max)return}else line+=ch}if(n<max)g.fillText(line,x,y+n*lh)};
  const withImg=(it,fn)=>{const src=it&&it.images&&it.images[0]&&img(it.images[0]);if(!src)return false;const im=new Image();im.onload=()=>fn(im);im.src=src;return true};
  H.stockIn=()=>{
-  const by=(a,b)=>(b.createdAt||0)-(a.createdAt||0);const own=D.items.filter(x=>kindOf(x)==='owned').sort(by),wish=D.items.filter(x=>kindOf(x)==='wish').sort(by),ins=[...D.inspo].sort(by);
+  const by=(a,b)=>(b.createdAt||0)-(a.createdAt||0);const own=D.items.filter(x=>kindOf(x)==='owned').sort(by),wish=D.items.filter(x=>kindOf(x)==='wish').sort(by),insAll=[...D.inspo].sort(by),pgN=Math.max(1,Math.ceil(insAll.length/8));if(H.polPage>=pgN)H.polPage=pgN-1;const ins=insAll.slice(H.polPage*8,H.polPage*8+8);if(H.pager)H.pager(H.polPage,pgN);
   cabCards.forEach((s,k)=>{const it=own[k],key=it?it.id+'|'+(it.updatedAt||0):'e';if(key===s.key)return;s.key=key;s.m.visible=!!it;if(!it)return;s.m.userData={act:'cabItem',id:it.id,tip:it.name,k};
    const g=s.c.getContext('2d');g.fillStyle='#fffdf8';g.fillRect(0,0,156,190);g.strokeStyle='rgba(154,106,74,.45)';g.lineWidth=3;g.strokeRect(2,2,152,186);
    g.fillStyle='#fdeef3';g.fillRect(10,10,136,136);if(!withImg(it,im=>{cover(g,im,10,10,136,136);s.t.needsUpdate=true})){g.font='60px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🎀',78,80)}
@@ -825,6 +832,17 @@ function heroBuild(){
   const fm2=new THREE.MeshBasicMaterial({map:ft,transparent:true,alphaTest:.4}),bm2=new THREE.MeshBasicMaterial({map:bt}),ed=new THREE.MeshBasicMaterial({color:0xf5efe2});
   const m=new THREE.Mesh(new THREE.BoxGeometry(w/100,h/100,.025),[ed,ed,ed,ed,fm2,bm2]);m.position.set(wx((r[0]+r[2])/2),wy((r[1]+r[3])/2),.06);m.rotation.z=(Math.random()-.5)*.05;WA.add(m);m.userData={act:'pol',i,tip:'拍立得'};
   return {m,fc,bc,ft,bt,key:'',home:m.position.clone(),homeQ:m.quaternion.clone(),r,inner:PIN[i]}});
+ // polaroid pager (◀ 1/3 ▶) under the photos
+ {const pc=document.createElement('canvas');pc.width=360;pc.height=90;const pt=new THREE.CanvasTexture(pc);
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.45),new THREE.MeshBasicMaterial({map:pt,transparent:true}));lab.position.set(wx(1182),wy(785),.05);WA.add(lab);
+  const arrow=(d,x)=>{const b=outline(mesh(new THREE.CylinderGeometry(.24,.24,.08,22),LM('#f6b8c8')),1.1);b.rotation.x=Math.PI/2;b.position.set(wx(x),wy(785),.08);b.userData={act:'polPg',d,tip:d>0?'下一页拍立得':'上一页拍立得'};WA.add(b);
+   const c=mesh(new THREE.ConeGeometry(.11,.18,3),new THREE.MeshBasicMaterial({color:0x7a4a3a}),wx(x)+d*.02,wy(785),.13);c.rotation.z=-d*Math.PI/2;c.raycast=()=>{};WA.add(c);return [b,c]};
+  const L=arrow(-1,1000),Rr=arrow(1,1364);
+  H.pager=(p,n)=>{const g=pc.getContext('2d');g.clearRect(0,0,360,90);g.fillStyle='#fffaf0';g.strokeStyle='#9a6a4a';g.lineWidth=4;g.beginPath();g.roundRect?g.roundRect(70,14,220,62,20):g.rect(70,14,220,62);g.fill();g.stroke();
+   g.fillStyle='#c9567f';g.font='32px "ZCOOL KuaiLe",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n>1?'第 '+(p+1)+' / '+n+' 页':'拍立得墙',180,47);pt.needsUpdate=true;
+   [...L,...Rr].forEach(o=>o.visible=n>1)};
+  H.pager(0,1);
+  H.flipPols=()=>{if(IX.mode==='hold')return;pols.forEach((o,k)=>{o.m.rotation.y=Math.PI*(1+k*.08)})}}
  // ---- front wall (entrance)
  const eDoor=new THREE.Group();eDoor.position.set(wx(700),wy(673),.03);{const m=plane(2.63,3.94,flatMat(tx.eDoor,1,.45));m.position.x=1.315;m.userData={act:'exit',tip:'出门'};eDoor.add(m)}WD.add(eDoor);H.eDoorT=0;
  const eShut=[];[[tx.eS1,72,154,154,1,'L'],[tx.eS2,350,434,350,-1,'L'],[tx.eS3,1236,1317,1317,1,'R'],[tx.eS4,1516,1600,1516,-1,'R']].forEach(([t,x0,x1,hx,s,w])=>{const g=new THREE.Group();g.position.set(wx(hx),wy(283.5),.08);const m=plane((x1-x0)/100,2.41,flatMat(t,1,.45));m.position.x=wx((x0+x1)/2)-wx(hx);m.userData={act:'ewin',w,tip:'百叶窗 · 开开关关'};g.add(m);g.userData={s,w,cur:0};WD.add(g);eShut.push(g)});
@@ -836,6 +854,7 @@ function heroBuild(){
  tag(onW(WD,88,535,418,835,{},.03),{act:'go',to:'mine',tip:'小橱窗 · 我的收藏'});tag(onW(WD,1250,535,1585,835,{},.03),{act:'go',to:'wish',tip:'小橱窗 · 愿望清单'});
  tag(onW(WD,588,88,1080,332,{},.03),{act:'sign2',tip:'招牌'});
  function frontFrame(now){
+  if(IX.mode!=='hold')pols.forEach(o=>{const r=o.m.rotation.y;if(r){o.m.rotation.y=Math.abs(r)<.02?0:r*.86}});
   {const k=H.eDoorT?Math.min(1,(now-H.eDoorT)/650):0;eDoor.rotation.y=-k*k*(3-2*k)*1.45}
   eShut.forEach(g=>{const go=eWin[g.userData.w]?2.95:0;g.userData.cur+=(go-g.userData.cur)*.08;g.rotation.y=g.userData.s*g.userData.cur});
   eAw.forEach((g,i)=>g.rotation.x=-.5+(RM?0:Math.sin(now/700+i*1.7)*.035));
@@ -960,7 +979,7 @@ function heroBuild(){
    if(BOOK.anim){const a=BOOK.anim,k2=Math.min(1,(now-a.t0)/650),e2=k2*k2*(3-2*k2);bend(a.dir>0?e2:1-e2);if(k2>=1){BOOK.s+=a.dir;BOOK.anim=null;flip.visible=false;setSpread()}}}
   if(BOOK&&BOOK.ret){const r=BOOK.ret,k=Math.min(1,(now-r.t0)/600),e=k*k*(3-2*k);BOOK.m.position.lerpVectors(r.from,BOOK.m.userData.home,e);if(k>=1){const m=BOOK.m;m.position.copy(m.userData.home);BOOK=null;flyBook=null;IX.mode='focus';hud()}}}
  H.inClick=u=>{
-  if(IX.mode==='look'){if(u.act==='cab'||u.act==='cabDoor'||u.act==='cabItem'){focusOn('cab');return true}if(u.act==='bs'||u.act==='book'){focusOn('bs');return true}if(u.act==='exit'){if(!H.eDoorT){H.eDoorT=performance.now();setTimeout(()=>{H.exit();setTimeout(()=>{H.eDoorT=0},500)},700)}return true}if(u.act==='ewin'){eWin[u.w]=!eWin[u.w];return true}if(u.act==='hat'){hat.userData.t0=performance.now();return true}if(u.act==='flw'){flw.userData.t0=performance.now();toast('🌷 浇好水啦，小花开心地抖了抖');return true}if(u.act==='sign2'){toast('♥ ありがとうございました～欢迎再来');return true}if(u.act==='note'){const o=notes[u.i];if(o.item)take(o,'note');else editItem({owned:false});return true}if(u.act==='pol'){const o=pols[u.i];if(o.item)take(o,'pol');else editInspo();return true}if(u.act==='jar'){popJar(jars[u.i]);return true}if(u.act==='pig'){shakePig();return true}if(u.act==='gacha'){spinGacha();return true}if(u.act==='win'){toggleShut();return true}if(u.act==='counter'){ringCounter();return true}if(u.act==='diary'){openBook(diary);return true}return false}
+  if(IX.mode==='look'){if(u.act==='cab'||u.act==='cabDoor'||u.act==='cabItem'){focusOn('cab');return true}if(u.act==='bs'||u.act==='book'){focusOn('bs');return true}if(u.act==='exit'){if(!H.eDoorT){H.eDoorT=performance.now();setTimeout(()=>{H.exit();setTimeout(()=>{H.eDoorT=0},500)},700)}return true}if(u.act==='ewin'){eWin[u.w]=!eWin[u.w];return true}if(u.act==='hat'){hat.userData.t0=performance.now();return true}if(u.act==='flw'){flw.userData.t0=performance.now();toast('🌷 浇好水啦，小花开心地抖了抖');return true}if(u.act==='sign2'){toast('♥ ありがとうございました～欢迎再来');return true}if(u.act==='note'){const o=notes[u.i];if(o.item)take(o,'note');else editItem({owned:false});return true}if(u.act==='polPg'){const n=Math.max(1,Math.ceil(D.inspo.length/8));H.polPage=(H.polPage+u.d+n)%n;H.flipPols();H.stock();return true}if(u.act==='pol'){const o=pols[u.i];if(o.item)take(o,'pol');else editInspo();return true}if(u.act==='jar'){popJar(jars[u.i]);return true}if(u.act==='pig'){shakePig();return true}if(u.act==='gacha'){spinGacha();return true}if(u.act==='win'){toggleShut();return true}if(u.act==='counter'){ringCounter();return true}if(u.act==='diary'){openBook(diary);return true}return false}
   if(IX.mode==='hold'){if(held&&u.act===held.kind&&held.o.m.userData.i===u.i){H.flipHeld();return true}H.putBack();return true}
   if(IX.mode==='focus'){if(IX.focus==='cab'){if(u.act==='cabDoor'||u.act==='cab'){toggleCab();return true}if(u.act==='cabItem'){if(!H.cabOpen){toggleCab(true);return true}inspect(u);return true}}
    if(IX.focus==='bs'){if(u.act==='book'){const m=books[u.i??0];openBook(books.find(b=>b.userData.i===u.i));return true}if(u.act==='bs')return true}
