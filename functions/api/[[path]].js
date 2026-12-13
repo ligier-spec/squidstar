@@ -2,7 +2,9 @@
 // Owner-only collections need the ADMIN_KEY secret; guestbook/visitors can be written by any visitor (own doc only).
 const OWNER = new Set(['room', 'diary', 'reviews']);
 const OPEN = new Set(['guestbook', 'visitors']);
-const LIMIT = { reviews: 60000, diary: 4000, room: 2000, guestbook: 6000, visitors: 200 };
+// SQUID'S TRINKET ARCHIVE — fully private: only the owner can read or write these
+const PRIVATE = new Set(['tk_items', 'tk_shops', 'tk_ips', 'tk_inspo', 'tk_diary', 'tk_settings']);
+const LIMIT = { reviews: 60000, diary: 4000, room: 2000, guestbook: 6000, visitors: 200, tk_items: 60000, tk_shops: 20000, tk_ips: 60000, tk_inspo: 20000, tk_diary: 60000, tk_settings: 20000 };
 let ready = false;
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), {
@@ -59,14 +61,15 @@ export async function onRequest({ request, env, params }) {
   }
 
   const [kind, col, id] = seg;
-  if (!OWNER.has(col) && !OPEN.has(col)) return J({ error: 'unknown collection' }, 404);
+  if (!OWNER.has(col) && !OPEN.has(col) && !PRIVATE.has(col)) return J({ error: 'unknown collection' }, 404);
+  if (PRIVATE.has(col) && !admin) return J({ error: 'forbidden' }, 403);
 
   if (kind === 'c' && m === 'GET') {
     if (col === 'visitors') {
       const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM docs WHERE col = ?').bind(col).first();
       return J({ docs: [], size: r ? r.n : 0 });
     }
-    const { results } = await env.DB.prepare('SELECT id, data FROM docs WHERE col = ? ORDER BY updated DESC LIMIT 500').bind(col).all();
+    const { results } = await env.DB.prepare('SELECT id, data FROM docs WHERE col = ? ORDER BY updated DESC LIMIT ' + (PRIVATE.has(col) ? 5000 : 500)).bind(col).all();
     // guestbook doc ids are visitor ids — never hand them out
     const docs = results.map((r, i) => ({ id: col === 'guestbook' && !admin ? 'g' + i : r.id, data: JSON.parse(r.data) }));
     return J({ docs, size: docs.length });
@@ -87,7 +90,7 @@ export async function onRequest({ request, env, params }) {
   }
 
   if (m === 'PUT') {
-    if (OWNER.has(col) && !admin) return J({ error: 'forbidden' }, 403);
+    if ((OWNER.has(col) || PRIVATE.has(col)) && !admin) return J({ error: 'forbidden' }, 403);
     if (OPEN.has(col) && !admin && request.headers.get('x-uid') !== id) return J({ error: 'forbidden' }, 403);
     const text = await request.text();
     if (text.length > LIMIT[col]) return J({ error: 'too large' }, 413);

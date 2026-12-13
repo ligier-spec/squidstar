@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>草莓扭蛋机 · 宅妹鱿の萌物百货店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffbf3;--ink:#6b4430;--pk:#f6b8c8;--pk2:#e87fa3;--rose:#c9567f;--blue:#a9d3d6;--brown:#9a6a4a;--mint:#d9ecc8;--apple:#a9c46a;--lemon:#f8efa0;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+--hatch:repeating-linear-gradient(115deg,#ffffff59 0 1.5px,transparent 1.5px 4.5px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:15px/1.65 "PingFang SC","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:var(--grain),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='88'%3E%3Crect width='64' height='88' fill='%23fdf3dc'/%3E%3Cpath d='M32 0 64 44 32 88 0 44z' fill='%23f3f7e2'/%3E%3Cpath d='M32 10 56 44 32 78 8 44z' fill='%23fbe3ec' opacity='.75'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%23f6b8c8'/%3E%3Ccircle cx='64' cy='0' r='2.5' fill='%23f6b8c8'/%3E%3Ccircle cx='0' cy='88' r='2.5' fill='%23f6b8c8'/%3E%3Ccircle cx='64' cy='88' r='2.5' fill='%23f6b8c8'/%3E%3Ccircle cx='32' cy='44' r='2' fill='%23a9d3d6'/%3E%3C/svg%3E")}
+h1,h2,h3,.btn,.tag{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif}
+a{color:var(--rose)}
+.frame{position:fixed;inset:0;pointer-events:none;z-index:15;background:radial-gradient(circle at 50% 0,var(--pk2) 8px,transparent 9px) top left/20px 12px repeat-x,radial-gradient(circle at 50% 100%,var(--pk2) 8px,transparent 9px) bottom left/20px 12px repeat-x,radial-gradient(circle at 0 50%,var(--pk2) 8px,transparent 9px) top left/12px 20px repeat-y,radial-gradient(circle at 100% 50%,var(--pk2) 8px,transparent 9px) top right/12px 20px repeat-y}
+@media(max-width:600px){.frame{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 18px;border:2.5px solid var(--brown);border-radius:14px 18px 13px 17px;color:#5a2a3a;cursor:pointer;font-size:16px;background:var(--hatch),var(--pk);box-shadow:2px 3px 0 #9a6a4a55;white-space:nowrap;text-decoration:none}
+.btn:hover{transform:rotate(-1.5deg)}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.g{background:var(--hatch),var(--apple);color:#2f4410}.btn.w{background:var(--hatch),var(--paper);color:var(--ink)}.btn.y{background:var(--hatch),var(--lemon)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+:focus-visible{outline:3px dashed var(--rose);outline-offset:2px}
+header{text-align:center;padding:26px 16px 4px}
+header h1{margin:0;font-size:clamp(32px,7vw,52px);line-height:1.05;color:#fffaf0;-webkit-text-stroke:2px var(--rose);paint-order:stroke;text-shadow:3px 3px 0 var(--pk),5px 6px 0 #9a6a4a44;letter-spacing:.04em}
+header p{margin:8px 0 0;font-size:14px}
+.tag{display:inline-block;background:var(--hatch),var(--pk);border:2px solid var(--brown);border-radius:10px 13px 9px 12px;padding:0 9px;margin:2px 3px;font-size:13px;color:#5a2a3a}
+.tag.m{background:var(--hatch),var(--mint)}.tag.y{background:var(--hatch),var(--lemon)}
+nav.top{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 40px}
+.stage{position:relative;margin:14px auto 0;aspect-ratio:4/3.3;max-height:74vh;width:100%;border:3px solid var(--brown);border-radius:26px 30px 24px 28px;overflow:hidden;
+background:var(--grain),linear-gradient(#cfe9ee 0,#e9f5f1 52%,#fdeef3 52%,#fbe3ec 100%);box-shadow:4px 6px 0 #9a6a4a44}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(100deg,#ffffff40 0 2px,transparent 2px 7px);mix-blend-mode:soft-light}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;position:relative}
+.stage canvas:active{cursor:grabbing}
+.cloud{position:absolute;width:150px;height:46px;border-radius:40px;background:#fffaf0;border:2px solid #c9b3a0;opacity:.85;animation:drift 80s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fffaf0;border:2px solid #c9b3a0;border-bottom:0;border-radius:50% 50% 0 0}
+.cloud::before{width:60px;height:40px;left:22px;top:-22px}.cloud::after{width:46px;height:30px;left:72px;top:-14px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1000px)}}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:13px;background:#fffbf3e6;border:2px dashed var(--brown);border-radius:12px;padding:1px 10px;white-space:nowrap;pointer-events:none;z-index:2}
+#stat{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;text-align:center;padding:20px;pointer-events:none;z-index:2}
+.ctrl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.ctrl .btn.big{min-height:54px;font-size:20px;padding:0 28px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.box{background:var(--grain),var(--paper);border:2.5px solid var(--brown);border-radius:18px 22px 16px 20px;padding:12px 16px;box-shadow:3px 4px 0 #9a6a4a33}
+.box h2{margin:0 0 6px;color:var(--rose);font-size:20px;font-weight:400}
+.bag{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.bag li{display:flex;align-items:center;gap:6px;background:#fdeef3;border:2px solid #e8b9c6;border-radius:999px;padding:2px 10px 2px 4px;font-size:13px}
+.bag i{width:22px;height:22px;border-radius:50%;border:2px solid #9a6a4a66;flex:none;background:linear-gradient(#fff9 0 50%,transparent 50%)}
+.note{font-size:13px;opacity:.8;margin:6px 0 0}
+dialog{border:3px solid var(--brown);border-radius:22px 26px 20px 24px;padding:0;max-width:min(420px,92vw);background:var(--grain),var(--paper);color:var(--ink);box-shadow:5px 7px 0 #9a6a4a55}
+dialog::backdrop{background:#6b443066}
+.card{padding:18px 20px 16px;text-align:center}
+.card .pic{width:100%;aspect-ratio:1;max-height:46vh;border:2.5px solid var(--brown);border-radius:16px;background:#fdeef3 center/cover no-repeat;display:grid;place-items:center;font-size:72px;transform:rotate(-1.5deg);box-shadow:2px 3px 0 #9a6a4a44}
+.card h3{margin:12px 0 2px;font-size:22px;font-weight:400;color:var(--rose)}
+.card .sub{font-size:14px;margin:0 0 4px}
+.card .txt{font-size:14px;margin:6px 0 12px;max-height:7em;overflow:auto;text-align:left;white-space:pre-wrap}
+.card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rare .pic{background:radial-gradient(circle,#fff6c9,#f8efa0 50%,#f6b8c8)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<header>
+ <h1>草莓扭蛋机</h1>
+ <p><span class="tag">SQUID'S TRINKET ARCHIVE</span><span class="tag m">1回 ♥ 無料</span><span class="tag y">ランダム</span></p>
+ <nav class="top"><a class="btn w" href="./">← 回小店</a><button class="btn w" id="bSnd" aria-pressed="true">♪ 音效开</button></nav>
+</header>
+<main class="wrap">
+ <div class="stage" id="stage">
+  <div class="cloud" style="top:9%;animation-duration:90s" aria-hidden="true"></div>
+  <div class="cloud" style="top:24%;animation-duration:120s;animation-delay:-60s;transform:scale(.7)" aria-hidden="true"></div>
+  <div class="hint">拖动转机器 · 点把手扭一个</div>
+  <div id="stat">扭蛋机正在搬进来……</div>
+ </div>
+ <div class="ctrl">
+  <button class="btn big y" id="bTurn" disabled>🍓 扭一个！</button>
+  <button class="btn w" id="bOpen" hidden>✦ 打开扭蛋</button>
+ </div>
+ <div class="cols">
+  <section class="box"><h2>今日扭蛋袋</h2><ul class="bag" id="bag"></ul><p class="note" id="bagN">今天还没扭哦～</p></section>
+  <section class="box"><h2>机器里装着</h2><p id="left" style="margin:0">……</p><p class="note">扭蛋机里装的是你小店里「已拥有」的宝贝；还没有收藏的话，就先装心愿单和图鉴里的萌物。偶尔会掉出隐藏款 ✦</p></section>
+ </div>
+</main>
+<dialog id="dlg"><div class="card" id="card"></div></dialog>
+
+<script src="store.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const CC=['#f6a5be','#a9dcc9','#f2d36b','#bcd6f5','#d9c2f2','#fbc78f'];
+
+// ---------- data
+let items=[],pool=[];
+const kindOf=x=>x.kind||(x.owned?'owned':'wish');
+function makePool(){const own=items.filter(x=>kindOf(x)==='owned');pool=own.length?own:items.filter(x=>kindOf(x)!=='sold');paintSide()}
+let bag=[];try{const b=JSON.parse(ls.get('tkGachaBag')||'null');if(b&&b.day===today())bag=b.list}catch(e){}
+function saveBag(){ls.set('tkGachaBag',JSON.stringify({day:today(),list:bag}))}
+function paintSide(){
+ $('bag').innerHTML=bag.map(b=>'<li><i style="background-color:'+b.c+'"></i>'+esc(b.n)+'</li>').join('');
+ $('bagN').textContent=bag.length?'今天扭了 '+bag.length+' 个 ♥':'今天还没扭哦～';
+ const own=items.filter(x=>kindOf(x)==='owned').length;
+ $('left').textContent=!items.length?'小店里还没有萌物，先去小店添几个吧～':own?'你的宝贝 '+own+' 个，随机掉落':'还没有「已拥有」的宝贝，先装了心愿和图鉴 '+pool.length+' 个';
+}
+paintSide();
+(async()=>{
+ const use=window.claude&&window.claude.use;if(!use)return;
+ const db=await use('db');if(!db)return;
+ db.collection('items').onSnapshot(s=>{items=s.docs.map(d=>Object.assign({id:d.id},d.data()));makePool();if(G)G.ready()},e=>{$('stat').textContent='数据没读出来：'+(e&&e.message||e)});
+})();
+
+// ---------- sound
+let snd=ls.get('tkGachaSnd')!=='0',ac=null;
+function sb(){$('bSnd').textContent=snd?'♪ 音效开':'♪ 音效关';$('bSnd').setAttribute('aria-pressed',snd)}sb();
+$('bSnd').onclick=()=>{snd=!snd;ls.set('tkGachaSnd',snd?'1':'0');sb()};
+function beep(f,d,type,when){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(when||0);o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const tune=a=>a.forEach((f,i)=>beep(f,.14,'triangle',i*.09));
+
+// ---------- 3D
+let G=null;
+if(!window.THREE)$('stat').textContent='3D 组件没加载出来，刷新一下试试';else try{G=build()}catch(e){$('stat').textContent='扭蛋机卡住了：'+e.message;console.error(e)}
+
+function build(){
+ const stage=$('stage');
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(R.domElement);
+ const SC=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
+ SC.add(new THREE.HemisphereLight(0xfffaf0,0xf6c8d4,.85));const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(3,6,6);SC.add(sun);
+ const V3=THREE.Vector3;
+ // crayon textures: flat colour + diagonal pencil strokes + grain
+ const TC={};function crayon(hex,rep){const k=hex+'|'+(rep||1);if(TC[k])return TC[k];const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=hex;g.fillRect(0,0,256,256);
+  for(let i=0;i<520;i++){const x=Math.random()*300-20,y=Math.random()*300-20,l=10+Math.random()*26;g.strokeStyle=Math.random()<.55?'rgba(255,255,255,'+(.08+Math.random()*.16)+')':'rgba(90,50,40,'+(.03+Math.random()*.06)+')';g.lineWidth=.8+Math.random()*1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+l*.8,y-l*.6);g.stroke()}
+  const im=g.getImageData(0,0,256,256),d=im.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*16;d[i]+=n;d[i+1]+=n;d[i+2]+=n}g.putImageData(im,0,0);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep||1,rep||1);return TC[k]=t}
+ const LM=(hex,rep)=>new THREE.MeshLambertMaterial({map:crayon(hex,rep)});
+ const inkM=new THREE.MeshBasicMaterial({color:0x7a4a3a,side:THREE.BackSide});
+ const outline=(m,s)=>{const o=new THREE.Mesh(m.geometry,inkM);o.scale.setScalar(s||1.04);o.raycast=()=>{};m.add(o);return m};
+ const mesh=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);return m};
+ const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
+
+ const root=new THREE.Group();SC.add(root);
+ // rug
+ const rug=canvasTex(512,512,(g,w)=>{g.fillStyle='#fbe3ec';g.fillRect(0,0,w,w);for(let r=250;r>0;r-=34){g.strokeStyle=r%68?'#f6b8c8':'#bfe6d6';g.lineWidth=12;g.setLineDash([18,10]);g.beginPath();g.arc(256,256,r,0,7);g.stroke()}g.setLineDash([]);g.drawImage(crayon('#ffffff').image,0,0,w,w);});
+ const rugM=new THREE.Mesh(new THREE.CircleGeometry(3.4,48),new THREE.MeshLambertMaterial({map:rug,transparent:true,opacity:.95}));rugM.rotation.x=-Math.PI/2;root.add(rugM);
+ const rim=mesh(new THREE.TorusGeometry(3.4,.06,6,64),LM('#e87fa3'));rim.rotation.x=Math.PI/2;root.add(rim);
+ const shadow=mesh(new THREE.CircleGeometry(1.5,32),new THREE.MeshBasicMaterial({color:0x9a6a4a,transparent:true,opacity:.16}),0,.01,0);shadow.rotation.x=-Math.PI/2;root.add(shadow);
+
+ // machine
+ const gm=new THREE.Group();root.add(gm);const P8=Math.PI/8;
+ const pink=LM('#f6b8c8'),pink2=LM('#ee93ab'),mint=LM('#bfe6d6'),cream=LM('#fff3dc'),gold=LM('#f2d36b');
+ gm.add(outline(mesh(new THREE.CylinderGeometry(1.25,1.35,.3,8,1,false,P8),pink2,0,.15,0),1.03));
+ gm.add(outline(mesh(new THREE.CylinderGeometry(1.12,1.22,1.9,8,1,false,P8),mint,0,1.25,0),1.025));
+ gm.add(outline(mesh(new THREE.CylinderGeometry(1.2,1.12,.26,8,1,false,P8),pink,0,2.33,0),1.03));
+ const AP=1.12*Math.cos(P8);
+ // front label (hand-lettered)
+ const lab=canvasTex(512,300,(g,w,h)=>{g.drawImage(crayon('#fffaf0').image,0,0,w,h);g.strokeStyle='#c9567f';g.lineWidth=8;g.setLineDash([22,10]);g.strokeRect(14,14,w-28,h-28);g.setLineDash([]);
+  g.fillStyle='#c9567f';g.font='bold 64px "ZCOOL KuaiLe",sans-serif';g.textAlign='center';g.fillText('SQUID GACHA',w/2,98);
+  g.fillStyle='#6b4430';g.font='38px "ZCOOL KuaiLe",sans-serif';g.fillText('♥ 1回 無料 ♥',w/2,158);
+  for(let i=0;i<5;i++){g.fillStyle=CC[i];g.beginPath();g.arc(96+i*80,222,26,0,7);g.fill();g.strokeStyle='#9a6a4a';g.lineWidth=3;g.stroke();g.fillStyle='#fff9';g.beginPath();g.arc(96+i*80,214,26,Math.PI,0);g.fill()}});
+ const labM=mesh(new THREE.PlaneGeometry(1.25,.73),new THREE.MeshLambertMaterial({map:lab}),0,1.78,AP+.012);gm.add(labM);
+ // side stickers
+ [[Math.PI/4,'♥','#e87fa3'],[-Math.PI/4,'★','#e5c25a'],[3*Math.PI/4,'✿','#a9c46a'],[-3*Math.PI/4,'♪','#8cc6dd']].forEach(([a,ch,col])=>{const t=canvasTex(128,128,g=>{g.fillStyle='#fffaf0';g.beginPath();g.arc(64,64,58,0,7);g.fill();g.strokeStyle='#9a6a4a';g.lineWidth=5;g.stroke();g.fillStyle=col;g.font='76px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,64,70)});
+  const m=mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshLambertMaterial({map:t,transparent:true}),Math.sin(a)*(AP+.012),1.2,Math.cos(a)*(AP+.012));m.rotation.y=a;gm.add(m)});
+ // dome + capsules
+ const glass=new THREE.MeshLambertMaterial({color:0xeaf7fb,transparent:true,opacity:.28,depthWrite:false});
+ const dome=mesh(new THREE.SphereGeometry(1.12,28,20),glass,0,3.4,0);gm.add(dome);
+ const ring=mesh(new THREE.TorusGeometry(1.12,.04,6,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}),0,3.4,0);ring.rotation.x=Math.PI/2;gm.add(ring);
+ const shine=mesh(new THREE.SphereGeometry(.16,12,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75}),-.5,3.85,.85);shine.scale.set(1,.5,.3);shine.rotation.z=.6;gm.add(shine);
+ gm.add(outline(mesh(new THREE.CylinderGeometry(.62,.85,.38,12),pink,0,4.5,0),1.04));
+ const star=outline(mesh(new THREE.OctahedronGeometry(.26),gold,0,4.95,0),1.08);star.scale.set(1,1,.45);gm.add(star);
+ function capsule(col,r){const g=new THREE.Group();const top=outline(mesh(new THREE.SphereGeometry(r,16,10,0,Math.PI*2,0,Math.PI/2),LM(col)),1.05);const bot=outline(mesh(new THREE.SphereGeometry(r,16,10,0,Math.PI*2,Math.PI/2,Math.PI/2),cream),1.05);g.add(top,bot);g.userData={top,bot};return g}
+ const caps=[];for(let k=0;k<22;k++){let p;do{p=new V3((Math.random()-.5)*1.7,Math.random()*1.3-.75,(Math.random()-.5)*1.7)}while(p.length()>.8);const c=capsule(CC[k%6],.24);c.position.set(p.x,3.4+p.y,p.z);c.rotation.set(Math.random()*6,Math.random()*6,0);c.userData.home=c.position.clone();gm.add(c);caps.push(c)}
+ // knob, coin slot, chute, tray
+ const knob=new THREE.Group();knob.position.set(0,1.0,AP+.05);
+ {const d=outline(mesh(new THREE.CylinderGeometry(.36,.36,.14,20),gold),1.06);d.rotation.x=Math.PI/2;knob.add(d);const h=outline(mesh(new THREE.BoxGeometry(.62,.13,.13),cream,0,0,.1),1.08);knob.add(h)}
+ gm.add(knob);
+ const slot=outline(mesh(new THREE.BoxGeometry(.24,.34,.06),pink2,.72,1.0,AP-.05),1.06);gm.add(slot);slot.add(mesh(new THREE.BoxGeometry(.05,.22,.04),new THREE.MeshBasicMaterial({color:0x5a2a3a}),0,0,.03));
+ const chute=mesh(new THREE.BoxGeometry(.62,.46,.06),new THREE.MeshBasicMaterial({color:0x7a3a4a}),0,.48,AP+.005);gm.add(chute);
+ const flap=outline(mesh(new THREE.BoxGeometry(.7,.06,.5),pink,0,.3,AP+.24),1.04);gm.add(flap);
+ const hit=mesh(new THREE.CylinderGeometry(1.35,1.35,5.2,8),new THREE.MeshBasicMaterial({visible:false}),0,2.6,0);gm.add(hit);
+ const knobHit=mesh(new THREE.SphereGeometry(.55,8,6),new THREE.MeshBasicMaterial({visible:false}),0,1.0,AP+.1);gm.add(knobHit);
+ // little props: strawberries + hearts
+ function berry(x,z,s){const g=new THREE.Group();const b=outline(mesh(new THREE.SphereGeometry(.22,14,10),LM('#e2536f'),0,.2,0),1.06);b.scale.set(1,1.15,1);g.add(b);
+  const l=mesh(new THREE.ConeGeometry(.16,.12,6),LM('#a9c46a'),0,.44,0);l.rotation.x=Math.PI;g.add(l);
+  for(let i=0;i<7;i++){const a=i*.9,y=.08+(i%3)*.11;g.add(mesh(new THREE.SphereGeometry(.018,4,3),new THREE.MeshBasicMaterial({color:0xfff3b0}),Math.cos(a)*.205,y,Math.sin(a)*.205))}
+  g.position.set(x,0,z);g.scale.setScalar(s);root.add(g);return g}
+ const berries=[berry(-2.2,.9,1),berry(2.3,.4,.85),berry(-1.6,-1.8,.8),berry(2.0,-1.5,1.1)];
+ const heartTex=canvasTex(64,64,g=>{g.fillStyle='#e87fa3';g.font='54px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('♥',32,36)});
+ const hearts=[];for(let i=0;i<7;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:heartTex,transparent:true,opacity:.8}));s.scale.setScalar(.35+Math.random()*.2);s.userData={a:Math.random()*6,r:2.6+Math.random()*.8,y:1+Math.random()*3.5,sp:.15+Math.random()*.2};root.add(s);hearts.push(s)}
+ const sparkT=canvasTex(64,64,g=>{g.fillStyle='#f2d36b';g.font='56px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('✦',32,34)});
+ const sparks=[];
+
+ // camera / drag
+ let yaw=.35,yawT=.35,pitch=.18,dist=12.5,lookY=2.4,distT=12.5,lookT=2.4,look=new V3(0,2.4,0),lookAt=new V3(0,2.4,0);
+ function fit(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();distT=cam.aspect<.9?15.5:12.5}
+ addEventListener('resize',fit);fit();
+ const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null,moved=0;
+ const el=R.domElement;
+ el.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw:yawT};moved=0;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;moved=Math.max(moved,Math.abs(dx)+Math.abs(e.clientY-down.y));yawT=down.yaw-dx*.008});
+ el.addEventListener('pointerup',e=>{const d=down;down=null;if(!d||moved>6)return;const r=el.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mp,cam);
+  if(cap&&cap.userData.state==='rest'){if(ray.intersectObject(cap,true).length){openCap();return}}
+  const h=ray.intersectObjects([knobHit,hit,...berries],true)[0];if(!h)return;
+  if(h.object===knobHit||h.object===hit)turn();else{let b=h.object;while(b.parent!==root)b=b.parent;b.userData.t0=performance.now();beep(880,.1)}});
+ el.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')yawT+=.3;if(e.key==='ArrowRight')yawT-=.3});
+
+ // ---- gameplay
+ let busy=false,cap=null,turnT=0,prize=null;
+ function pickPrize(){
+  if(Math.random()<.06||!pool.length)return{rare:true,n:'✦ 隐藏款：今天的好运',c:'#f2d36b'};
+  const it=pool[Math.floor(Math.random()*pool.length)];return{it,n:it.name||'萌物',c:CC[Math.floor(Math.random()*CC.length)]};
+ }
+ function turn(){if(busy)return;if(!items.length&&!G.loaded){return}
+  if(cap){root.remove(cap);cap=null}
+  busy=true;$('bTurn').disabled=true;$('bOpen').hidden=true;prize=pickPrize();turnT=performance.now();yawT=Math.round(yawT/(Math.PI*2))*Math.PI*2;
+  tune([523,659,784]);setTimeout(()=>beep(330,.25,'square'),700);
+ }
+ function drop(){cap=capsule(prize.c,.34);cap.position.set(0,.55,AP+.05);cap.userData.state='drop';cap.userData.t0=performance.now();cap.userData.v=new V3(0,1.2,2.6);root.add(cap);beep(220,.2,'square')}
+ function openCap(){if(!cap||cap.userData.state!=='rest')return;cap.userData.state='open';cap.userData.t0=performance.now();$('bOpen').hidden=true;tune([784,988,1175,1568]);
+  for(let i=0;i<14;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sparkT,transparent:true}));s.scale.setScalar(.3);s.position.copy(cap.position);s.userData={v:new V3((Math.random()-.5)*3,2+Math.random()*2,(Math.random()-.5)*3),t0:performance.now()};root.add(s);sparks.push(s)}
+  setTimeout(show,RM?100:700)}
+ function show(){
+  const p=prize,it=p.it;bag.push({n:p.n,c:p.c});saveBag();paintSide();
+  const k=it?kindOf(it):'';const KL={owned:'我的宝贝',wish:'心愿单',archive:'图鉴资料',sold:'已售出'};
+  const im=it&&it.images&&it.images[0]&&it.images[0].id?'/api/media/'+encodeURIComponent(it.images[0].id):'';
+  const sub=it?[it.ip||it.brand,it.series,it.year].filter(Boolean).join(' · '):'';
+  $('card').className='card'+(p.rare?' rare':'');
+  $('card').innerHTML=p.rare?'<div class="pic">🍀</div><h3>隐藏款掉出来啦！</h3><p class="sub">今日好运签</p><p class="txt">'+esc(['今天会遇到超可爱的东西。','心愿单里的某个宝贝，正在向你走来。','今天适合逛中古店。','小鱿鱼今天也闪闪发光 ✦','奖励自己一杯草莓牛奶吧！'][Math.floor(Math.random()*5)])+'</p>'
+   :'<div class="pic" style="'+(im?'background-image:url('+im+');font-size:0':'')+'">'+(im?'':'🍓')+'</div><h3>'+esc(p.n)+'</h3><p class="sub"><span class="tag">'+esc(KL[k]||'萌物')+'</span> '+esc(sub)+'</p>'+(it.notes||it.review?'<p class="txt">'+esc(it.review||it.notes)+'</p>':'');
+  $('card').insertAdjacentHTML('beforeend','<div class="row"><button class="btn g" id="cKeep">收进袋子 ♥</button><button class="btn y" id="cAgain">再扭一个</button>'+(it?'<a class="btn w" href="./#'+(k==='owned'?'mine':'wish')+'">去小店看看</a>':'')+'</div>');
+  $('cKeep').onclick=()=>$('dlg').close();$('cAgain').onclick=()=>{$('dlg').close();turn()};
+  $('dlg').showModal();
+ }
+ $('dlg').addEventListener('close',()=>{if(cap){root.remove(cap);cap=null}busy=false;$('bTurn').disabled=false});
+ $('bTurn').onclick=turn;$('bOpen').onclick=openCap;
+
+ // ---- loop
+ const clock=new THREE.Clock();
+ function frame(){
+  const now=performance.now(),t=clock.getElapsedTime();
+  yaw+=(yawT-yaw)*.08;dist+=(distT-dist)*.06;
+  const focus=cap&&cap.userData.state!=='drop'?1:0;lookT=focus?1.2:2.4;lookY+=(lookT-lookY)*.05;
+  look.set(0,lookY,0);cam.position.set(Math.sin(yaw)*dist*(focus?.75:1),lookY+dist*Math.sin(pitch)+.6,Math.cos(yaw)*dist*(focus?.75:1));cam.lookAt(look);
+  star.rotation.y=t*1.2;star.position.y=4.95+Math.sin(t*2)*.06;
+  if(turnT){const k=Math.min(1,(now-turnT)/1400);knob.rotation.z=-k*Math.PI*2;caps.forEach((c,i)=>{c.position.y=c.userData.home.y+Math.abs(Math.sin(k*Math.PI*3+i))*.12*(1-k);c.rotation.x+=.05*(1-k)});gm.rotation.z=Math.sin(k*Math.PI*8)*.015*(1-k);if(k>=1){turnT=0;drop()}}
+  if(cap){const u=cap.userData,dt=Math.min(.033,(now-(u.last||now))/1000);u.last=now;
+   if(u.state==='drop'){u.v.y-=9.8*dt;cap.position.addScaledVector(u.v,dt);cap.rotation.x+=u.v.z*dt*2.5;if(cap.position.y<.34){cap.position.y=.34;u.v.y*=-.42;u.v.z*=.8;if(Math.abs(u.v.y)<.4){u.v.y=0}beep(440+Math.random()*100,.06)}u.v.z*=.995;if(u.v.y===0&&cap.position.y<=.341){u.v.z*=.92;if(u.v.z<.08){u.state='rest';$('bOpen').hidden=false;$('stat').textContent=''}}}
+   else if(u.state==='rest'){cap.rotation.z=Math.sin(now/180)*.08}
+   else if(u.state==='open'){const k=Math.min(1,(now-u.t0)/600);u.top.position.y=k*.7;u.top.rotation.z=k*1.2;u.top.position.x=-k*.3}}
+  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i],k=(now-s.userData.t0)/1000;s.position.addScaledVector(s.userData.v,.016);s.userData.v.y-=.1;s.material.opacity=Math.max(0,1-k);if(k>1){root.remove(s);sparks.splice(i,1)}}
+  hearts.forEach(h=>{const u=h.userData;u.a+=u.sp*.01;h.position.set(Math.cos(u.a)*u.r,u.y+Math.sin(t+u.a*3)*.25,Math.sin(u.a)*u.r)});
+  berries.forEach(b=>{const k=(now-(b.userData.t0||0))/1000;b.position.y=k<.8?Math.abs(Math.sin(k*Math.PI*2.5))*.4*(1-k/.8):0;b.rotation.y=k<.8?k*8:b.rotation.y});
+  R.render(SC,cam);requestAnimationFrame(frame)}
+ frame();
+ const api={loaded:false,ready(){api.loaded=true;$('stat').textContent='';$('bTurn').disabled=false}};
+ return api;
+}
+}
+</script>
+</body>
+</html>
