@@ -310,3 +310,8 @@ span.av{display:block}span.av svg{width:100%;height:100%;display:block}.fl .who 
 .lockmsg{padding:30px;text-align:center;color:#888;border:1px dashed #ccd;margin:16px}
 .qz.dark{background-image:radial-gradient(#6a5a8a 1px,transparent 1.5px)}.qz.dark .card{background:rgba(28,22,40,.92);border-color:#6a5a8a}.qz.dark .tabs{background:#2a2238;border-color:#6a5a8a}.qz.dark .tabs button{color:#cbb8ff}.qz.dark .tabs button.on{background:#463a5e}.qz.dark .a{color:#a8c4ff}
 .ic span{word-break:break-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+body.enmode .en{display:none!important}
+body.enmode .dupen{display:none!important}
+body.enmode .jz .hot li>button{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+body.enmode .ic span{word-break:break-word}

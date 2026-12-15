@@ -62,7 +62,7 @@ document.addEventListener('keydown',e=>{if(!(e.ctrlKey&&e.shiftKey))return;
  if(e.code==='KeyH'){e.preventDefault();HINT()}});
 
 /* ---------- title card on the boot screen ---------- */
-document.querySelector('#boot .logo').insertAdjacentHTML('beforebegin','<div style="font:700 30px \'Microsoft YaHei\',sans-serif;letter-spacing:6px;color:#fff;margin-bottom:4px">热评 <span style="font-weight:400;font-size:20px;letter-spacing:2px;color:#bbb">Top Comment</span></div><div style="color:#888;font-size:12px;margin-bottom:22px">a browser horror game by Ziyan Wu · Making Monsters · Emerson College · 2026</div>');
+document.querySelector('#boot .logo').insertAdjacentHTML('beforebegin','<div style="font:700 30px \'Microsoft YaHei\',sans-serif;letter-spacing:6px;color:#fff;margin-bottom:4px">热评 <span class="dupen" style="font-weight:400;font-size:20px;letter-spacing:2px;color:#bbb">Top Comment</span></div><div style="color:#888;font-size:12px;margin-bottom:22px">a browser horror game by Ziyan Wu · Making Monsters · Emerson College · 2026</div>');
 
 /* ---------- ending: footprint + artist statement ---------- */
 const _end=ENDING;ENDING=function(){_end();const o=document.getElementById('ending');if(!o)return;o.style.overflow='auto';o.style.placeItems='start center';o.style.paddingTop='6vh';sfx('low');
